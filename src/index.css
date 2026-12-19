@@ -1,0 +1,248 @@
+@import "tailwindcss";
+
+@property --beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes border-beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+@theme {
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* 60% Primary — Warm Gallery Ivory & Stone Neutrals */
+  --color-ivory: #FAF8F4;
+  --color-surface: #FFFFFF;
+  --color-travertine: #F2EFE9;
+  --color-stone: #E5E0D7;
+  --color-ink: #151F1D;
+  --color-ink-secondary: #485451;
+  --color-ink-muted: #66706D;
+
+  /* 30% Secondary — Salon Chair Emerald & Matte Charcoal */
+  --color-emerald-salon: #0F4C45;
+  --color-emerald-deep: #0A3530;
+  --color-emerald-night: #082724;
+  --color-sage-wash: #DCEAE5;
+  --color-charcoal: #181A1A;
+  --color-charcoal-soft: #222625;
+  --color-charcoal-muted: #CFCBC3;
+
+  /* 10% Accent — Brushed Brass & Burnished Gold */
+  --color-brass: #B88B3B;
+  --color-brass-ink: #825E1E;
+  --color-champagne: #DFC07D;
+  --color-champagne-soft: #F0DFB6;
+
+  /* Semantic Status */
+  --color-festive: #9E2F2B;
+  --color-peak: #A36319;
+  --color-error: #B42318;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  input, select, textarea {
+    font-size: 16px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Signature Mirror Arch Frame echoing Aniq's real brass arched mirrors */
+.arch-frame {
+  border-radius: 999px 999px 14px 14px;
+}
+
+.brass-hairline {
+  background: linear-gradient(
+    90deg,
+    rgba(184, 139, 59, 0) 0%,
+    rgba(184, 139, 59, 0.55) 50%,
+    rgba(184, 139, 59, 0) 100%
+  );
+}
+
+.card-lift {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px -24px rgba(10, 53, 48, 0.24);
+}
+
+.btn-press:active {
+  transform: scale(0.98);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Animated Border Beam around metric boxes */
+.border-beam-wrap {
+  position: relative;
+  border-radius: 18px;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    rgba(223, 192, 125, 0.14) 0deg,
+    rgba(223, 192, 125, 0.14) 245deg,
+    #B88B3B 295deg,
+    #FFF3CF 325deg,
+    #DFC07D 345deg,
+    rgba(223, 192, 125, 0.14) 360deg
+  );
+  animation: border-beam-spin 4.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border-beam-wrap {
+    animation: none;
+    background: rgba(223, 192, 125, 0.35);
+  }
+}
+
+/* Expanding Occasion Accordion — Deep curved vertical accordion on mobile, horizontal expanding strips on desktop */
+.occasion-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.occasion-strip {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  height: 70px;
+  transition: height 440ms cubic-bezier(0.22, 1, 0.36, 1),
+    flex 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.occasion-strip[data-expanded="true"] {
+  height: 232px;
+  box-shadow: 0 22px 44px -24px rgba(8, 39, 36, 0.42);
+}
+
+.occasion-strip .strip-mobile-extra {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 280ms ease;
+}
+
+.occasion-strip[data-expanded="true"] .strip-mobile-extra {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+@media (min-width: 1024px) {
+  .occasion-accordion {
+    flex-direction: row;
+    height: 440px;
+    gap: 12px;
+  }
+
+  .occasion-strip {
+    border-radius: 34px;
+    flex: 1 1 0%;
+    height: 100%;
+    min-width: 0;
+  }
+
+  .occasion-strip[data-expanded="true"] {
+    height: 100%;
+    flex: 3.15 1 0%;
+    box-shadow: 0 26px 56px -28px rgba(8, 39, 36, 0.48);
+  }
+
+  .occasion-strip .strip-vertical-label {
+    transition: opacity 220ms ease, transform 300ms ease;
+    text-align: center;
+    padding: 0 14px 26px;
+  }
+
+  .occasion-strip[data-expanded="true"] .strip-vertical-label {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .occasion-strip .strip-detail {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 260ms ease 80ms, transform 340ms cubic-bezier(0.22, 1, 0.36, 1) 80ms;
+  }
+
+  .occasion-strip[data-expanded="true"] .strip-detail {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Clean framing keeping any corner mark outside crop */
+.photo-clean-frame {
+  transform: scale(1.06);
+  transform-origin: top left;
+}
+.group:hover .photo-clean-frame {
+  transform: scale(1.1);
+}

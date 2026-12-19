@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANIQ Unisex Beauty Saloon &amp; Tattoos — Kothapet, Hyderabad</title>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#FAF8F5',
+            sand: '#EFE9DF',
+            forest: '#1E322B',
+            forestDark: '#12241D',
+            gold: '#C49A6C',
+            goldLight: '#DEC09A',
+            olive: '#1E322B',
+            espresso: '#2A2622',
+            muted: '#6E655E'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #FAF8F5;
+      color: #2A2622;
+      overflow-x: hidden;
+    }
+    .font-serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Multi-Page View Visibility */
+    .page-view {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .page-view.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Smooth Marquee Ribbon */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Gentle Ken Burns Hero Zoom */
+    @keyframes kenBurns {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.07); }
+    }
+    .hero-zoom {
+      animation: kenBurns 18s ease-in-out infinite alternate;
+    }
+
+    /* Image Hover Zoom */
+    .img-zoom-wrap img {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .img-zoom-wrap:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Gentle Float for Style Studio Avatar */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .avatar-float {
+      animation: gentleFloat 4.5s ease-in-out infinite;
+    }
+
+    /* Single-Side Asymmetric Luxury Curves */
+    .img-curve-tr, .curve-top-right { border-radius: 1rem 4.5rem 1rem 1rem; }
+    .img-curve-bl, .curve-bottom-left { border-radius: 1rem 1rem 1rem 4.5rem; }
+    .img-curve-tl, .curve-top-left { border-radius: 4.5rem 1rem 1rem 1rem; }
+    .img-curve-br, .curve-bottom-right { border-radius: 1rem 1rem 4.5rem 1rem; }
+
+    /* Bento 4-Image Grid for Service Showcase */
+    .bento-4-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-auto-rows: minmax(140px, auto);
+      gap: 1rem;
+    }
+
+    /* Vertical Accordion Strips for Tailored Occasions */
+    .occasion-accordion {
+      display: flex;
+      gap: 0.75rem;
+      height: 440px;
+    }
+    .occasion-strip {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      border-radius: 1rem 3rem 1rem 1rem;
+      cursor: pointer;
+      transition: flex 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    }
+    .occasion-strip:hover {
+      flex: 3.4;
+      box-shadow: 0 20px 40px -12px rgba(18, 36, 29, 0.38);
+    }
+    .occasion-strip .strip-detail {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .occasion-strip:hover .strip-detail {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .occasion-strip .strip-vertical-label {
+      transition: opacity 0.25s ease;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-90deg);
+      transform-origin: center;
+      white-space: nowrap;
+      line-height: 1;
+      text-align: center;
+    }
+    .occasion-strip:hover .strip-vertical-label {
+      opacity: 0;
+    }
+    @media (max-width: 767px) {
+      .occasion-accordion {
+        flex-direction: column;
+        height: auto;
+      }
+      .occasion-strip {
+        height: 110px;
+        flex: none;
+      }
+      .occasion-strip:hover,
+      .occasion-strip:focus-within {
+        height: 220px;
+        flex: none;
+      }
+      .occasion-strip .strip-detail {
+        opacity: 1;
+        transform: none;
+      }
+      .occasion-strip .strip-vertical-label {
+        opacity: 0;
+      }
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .hero-zoom, .marquee-track, .avatar-float {
+        animation: none;
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: #FAF8F5; }
+    ::-webkit-scrollbar-thumb { background: #C49A6C; border-radius: 999px; }
+  </style>
+</head>
+<body class="bg-alabaster text-espresso antialiased">
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-50 bg-alabaster/95 backdrop-blur-md border-b border-black/5">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo Mark (Official ANIQ Studios Emblem) -->
+      <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 text-left group shrink-0">
+        <span class="w-11 h-11 rounded-xl bg-forest flex items-center justify-center border border-gold/60 shadow-sm relative overflow-hidden">
+          <svg width="28" height="28" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="36" height="36" rx="8" stroke="#C49A6C" stroke-width="1.2" stroke-opacity="0.65"/>
+            <path d="M20 7L31 31H26.8L24.2 25.1H15.8L13.2 31H9L20 7ZM17.2 21.6H22.8L20 14.9L17.2 21.6Z" fill="#C49A6C"/>
+            <path d="M12 31H28" stroke="#FAF8F5" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>
+          <span class="block font-serif text-2xl font-semibold tracking-[0.14em] text-forest leading-none">ANIQ</span>
+          <span class="block text-[9px] uppercase tracking-[0.24em] text-gold font-semibold mt-0.5">Unisex Salon &amp; Tattoos</span>
+        </span>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-7 text-xs font-semibold uppercase tracking-[0.14em] text-forest">
+        <button type="button" onclick="navigateTo('home')" data-nav="home" class="nav-link hover:text-gold transition-colors">Home</button>
+        <button type="button" onclick="navigateTo('studio')" data-nav="studio" class="nav-link hover:text-gold transition-colors">Style Studio</button>
+        <button type="button" onclick="navigateTo('menu')" data-nav="menu" class="nav-link hover:text-gold transition-colors">Menu &amp; Prices</button>
+        <button type="button" onclick="navigateTo('packages')" data-nav="packages" class="nav-link hover:text-gold transition-colors">Packages</button>
+        <button type="button" onclick="navigateTo('passes')" data-nav="passes" class="nav-link hover:text-gold transition-colors">
+          My Passes <span id="navPassCount" class="ml-1 px-1.5 py-0.5 rounded-full bg-sand text-forest text-[10px]">0</span>
+        </button>
+      </nav>
+
+      <!-- Right CTA + Mobile Toggle -->
+      <div class="flex items-center gap-3 shrink-0">
+        <button
+          type="button"
+          onclick="navigateTo('book')"
+          class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-forest text-white text-xs font-bold uppercase tracking-wider hover:bg-gold hover:text-forestDark transition-all shadow-sm"
+        >
+          Book Visit
+          <span id="navBookCount" class="px-1.5 py-0.5 rounded-full bg-gold text-forestDark text-[10px] tabular-nums">0</span>
+        </button>
+        <button
+          type="button"
+          onclick="toggleMobileMenu()"
+          aria-label="Toggle navigation menu"
+          class="lg:hidden w-10 h-10 rounded-full border border-forest/25 flex items-center justify-center text-forest hover:bg-sand transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-alabaster border-t border-black/5 px-5 py-4 space-y-2 shadow-lg">
+      <button type="button" onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-left py-2.5 text-sm font-semibold text-forest border-b border-black/5">Home</button>
+      <button type="button" onclick="navigateTo('studio'); toggleMobileMenu()" class="block w-full text-left py-2.5 text-sm font-semibold text-forest border-b border-black/5">Style Studio</button>
+      <button type="button" onclick="navigateTo('menu'); toggleMobileMenu()" class="block w-full text-left py-2.5 text-sm font-semibold text-forest border-b border-black/5">Menu &amp; Prices</button>
+      <button type="button" onclick="navigateTo('packages'); toggleMobileMenu()" class="block w-full text-left py-2.5 text-sm font-semibold text-forest border-b border-black/5">Packages &amp; Combos</button>
+      <button type="button" onclick="navigateTo('passes'); toggleMobileMenu()" class="block w-full text-left py-2.5 text-sm font-semibold text-forest border-b border-black/5">My Passes</button>
+      <button type="button" onclick="navigateTo('book'); toggleMobileMenu()" class="mt-2 w-full py-3 rounded-full bg-forest text-white text-xs font-bold uppercase tracking-wider">Book Visit (Pay at Salon)</button>
+    </div>
+  </header>
+
+  <!-- ==================== PAGE 1: HOME ==================== -->
+  <main id="page-home" class="page-view active">
+    <!-- Clean Spike-Free Editorial Hero -->
+    <section id="home-overview" class="relative min-h-[84vh] flex items-center bg-forestDark text-alabaster overflow-hidden">
+      <img
+        src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=85"
+        alt="Aniq Unisex Beauty Saloon interior"
+        onerror="this.src='https://placehold.co/1600x900/1E322B/C49A6C?text=ANIQ+SALON'"
+        class="absolute inset-0 w-full h-full object-cover opacity-55 hero-zoom"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-forestDark/95 via-forestDark/75 to-forestDark/45"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-24 w-full flex flex-col items-start">
+        <div class="max-w-2xl space-y-6">
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-medium leading-[1.06] text-white">
+            Look Good, <br /><span class="italic text-goldLight">Feel Perfect.</span>
+          </h1>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <button
+              type="button"
+              onclick="navigateTo('studio')"
+              class="px-7 py-3.5 rounded-full bg-gold text-forestDark text-xs font-bold uppercase tracking-wider hover:bg-goldLight transition-all shadow-lg"
+            >
+              Open Style Studio →
+            </button>
+            <button
+              type="button"
+              onclick="navigateTo('menu')"
+              class="px-7 py-3.5 rounded-full border border-white/35 text-white text-xs font-bold uppercase tracking-wider hover:bg-white/10 transition-all"
+            >
+              View Menu &amp; Prices
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee Strip -->
+    <div class="bg-forest text-alabaster py-4 overflow-hidden border-y border-gold/25">
+      <div class="marquee-track flex items-center gap-8 text-xs sm:text-sm font-medium tracking-[0.18em] uppercase">
+        <span>Look Good, Feel Perfect</span><span class="text-gold">•</span>
+        <span>Professional Styling</span><span class="text-gold">•</span>
+        <span>Expert Artists</span><span class="text-gold">•</span>
+        <span>Premium Products</span><span class="text-gold">•</span>
+        <span>Pay at Salon Only</span><span class="text-gold">•</span>
+        <span>Look Good, Feel Perfect</span><span class="text-gold">•</span>
+        <span>Professional Styling</span><span class="text-gold">•</span>
+        <span>Expert Artists</span><span class="text-gold">•</span>
+        <span>Premium Products</span><span class="text-gold">•</span>
+        <span>Pay at Salon Only</span><span class="text-gold">•</span>
+      </div>
+    </div>
+
+    <!-- RATINGS & TRUST STRIP -->
+    <section id="home-ratings" class="py-10 bg-white border-b border-black/5">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center reveal-on-scroll">
+        <div>
+          <p class="font-serif text-4xl text-forest font-semibold tabular-nums">4.9 <span class="text-gold">★</span></p>
+          <p class="text-[11px] uppercase tracking-[0.18em] text-muted mt-1">Google Rating</p>
+        </div>
+        <div>
+          <p class="font-serif text-4xl text-forest font-semibold tabular-nums">220+</p>
+          <p class="text-[11px] uppercase tracking-[0.18em] text-muted mt-1">Verified Reviews</p>
+        </div>
+        <div>
+          <p class="font-serif text-4xl text-forest font-semibold tabular-nums">120+</p>
+          <p class="text-[11px] uppercase tracking-[0.18em] text-muted mt-1">Salon &amp; Ink Services</p>
+        </div>
+        <div>
+          <p class="font-serif text-4xl text-forest font-semibold">8 AM – 10 PM</p>
+          <p class="text-[11px] uppercase tracking-[0.18em] text-muted mt-1">Open Every Day</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOUR EQUAL-ATTENTION SERVICE WORLDS + UNIFIED 4-IMAGE BENTO GRID -->
+    <section id="home-about" class="py-20 bg-alabaster">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal-on-scroll">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.22em] text-gold">Four Signature Worlds</p>
+            <h2 class="font-serif text-4xl sm:text-5xl text-forest font-medium mt-1">Crafted for Men, Women, Spa &amp; Ink.</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-muted max-w-sm">Every pillar receives equal craft, hygiene, and attention under one roof in Kothapet.</p>
+        </div>
+        <!-- Unified 4-Image Equal-Weight 2x2 Grid (Men, Women, Spa, Tattoos) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal-on-scroll">
+          <!-- 1. Men's Studio -->
+          <div onclick="openMenuFilter('Hair Care', 'Men', 'All')" class="relative overflow-hidden img-curve-tr bg-sand shadow-md cursor-pointer group img-zoom-wrap min-h-[300px]">
+            <img
+              src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=85"
+              alt="Men's Grooming at Aniq Studios"
+              onerror="this.src='https://placehold.co/700x450/1E322B/C49A6C?text=Men+Grooming'"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-forestDark/90 via-forestDark/35 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-7 text-white">
+              <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-goldLight">01 • Men's Studio</p>
+              <h3 class="font-serif text-3xl sm:text-4xl font-medium mt-1">Precision Cuts &amp; Grooming</h3>
+              <p class="text-xs text-white/85 mt-1.5 max-w-md">Haircuts from 169 INR, beard sculpting, colours, D-Tan &amp; facials.</p>
+              <span class="inline-block mt-4 text-xs font-bold uppercase tracking-wider text-goldLight group-hover:translate-x-1 transition-transform">Explore Men's Menu →</span>
+            </div>
+          </div>
+
+          <!-- 2. Women's Studio -->
+          <div onclick="openMenuFilter('Hair Care', 'Women', 'All')" class="relative overflow-hidden img-curve-tl bg-sand shadow-md cursor-pointer group img-zoom-wrap min-h-[300px]">
+            <img
+              src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1000&q=85"
+              alt="Women's Hair, Skin and Bridal at Aniq Studios"
+              onerror="this.src='https://placehold.co/700x450/1E322B/C49A6C?text=Women+Beauty'"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-forestDark/90 via-forestDark/35 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-7 text-white">
+              <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-goldLight">02 • Women's Studio</p>
+              <h3 class="font-serif text-3xl sm:text-4xl font-medium mt-1">Hair, Skin, Nails &amp; Bridal</h3>
+              <p class="text-xs text-white/85 mt-1.5 max-w-md">Creative cuts, keratin, botox, hydra facials, waxing, and bridal makeovers.</p>
+              <span class="inline-block mt-4 text-xs font-bold uppercase tracking-wider text-goldLight group-hover:translate-x-1 transition-transform">Explore Women's Menu →</span>
+            </div>
+          </div>
+
+          <!-- 3. Spa Rituals -->
+          <div onclick="openMenuFilter('Spa & Skin', 'All', 'All')" class="relative overflow-hidden img-curve-bl bg-sand shadow-md cursor-pointer group img-zoom-wrap min-h-[280px]">
+            <img
+              src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=700&q=85"
+              alt="Spa Rituals at Aniq Studios"
+              onerror="this.src='https://placehold.co/700x420/1E322B/C49A6C?text=Spa+Rituals'"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-forestDark/90 via-forestDark/35 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-7 text-white">
+              <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-goldLight">03 • Spa &amp; Skin</p>
+              <h3 class="font-serif text-3xl font-medium mt-1">Hair Spa, Facials &amp; Massage</h3>
+              <p class="text-xs text-white/85 mt-1">Restorative rituals for Men &amp; Women starting from 149 INR.</p>
+              <span class="inline-block mt-3 text-xs font-bold uppercase tracking-wider text-goldLight group-hover:translate-x-1 transition-transform">Explore Spa Menu →</span>
+            </div>
+          </div>
+
+          <!-- 4. Custom Tattoos -->
+          <div onclick="openMenuFilter('Tattoo & Ink', 'All', 'All')" class="relative overflow-hidden img-curve-br bg-sand shadow-md cursor-pointer group img-zoom-wrap min-h-[280px]">
+            <img
+              src="https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=700&q=85"
+              alt="Custom Tattoos at Aniq Studios"
+              onerror="this.src='https://placehold.co/700x420/1E322B/C49A6C?text=Tattoo+Ink'"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-forestDark/90 via-forestDark/35 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-7 text-white">
+              <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-goldLight">04 • Tattoo &amp; Ink</p>
+              <h3 class="font-serif text-3xl font-medium mt-1">Tattoos &amp; Piercing</h3>
+              <p class="text-xs text-white/85 mt-1">Sterile single-use needles for custom ink. From 350 INR / Inch.</p>
+              <span class="inline-block mt-3 text-xs font-bold uppercase tracking-wider text-goldLight group-hover:translate-x-1 transition-transform">Explore Tattoo Menu →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUALITY & PREMIUM STANDARDS GALLERY -->
+    <section id="home-quality" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal-on-scroll">
+          <div class="lg:col-span-5 space-y-5">
+            <p class="text-xs font-bold uppercase tracking-[0.22em] text-gold">The Aniq Standard</p>
+            <h2 class="font-serif text-4xl sm:text-5xl text-forest font-medium leading-[1.12]">
+              Hygiene, Genuine Brands &amp; Calm Ambience.
+            </h2>
+            <p class="text-sm text-muted leading-relaxed">
+              We use sealed, authentic products from L'Oréal, Matrix, Raaga, Shahnaz Husain, and O3+. Every tattoo needle and piercing tool is single-use and sterile — so you can relax completely.
+            </p>
+            <div class="grid grid-cols-2 gap-4 pt-2 text-xs font-semibold text-forest">
+              <div class="border-l-2 border-gold pl-3">
+                <p class="font-serif text-lg">Sealed Products</p>
+                <p class="text-muted font-normal mt-0.5">Zero refills or shortcuts</p>
+              </div>
+              <div class="border-l-2 border-gold pl-3">
+                <p class="font-serif text-lg">Sterile Ink Studio</p>
+                <p class="text-muted font-normal mt-0.5">Fresh needle every session</p>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-2 gap-4">
+            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=700&q=85" alt="Premium beauty products" onerror="this.src='https://placehold.co/600x420/1E322B/C49A6C?text=Quality'" class="w-full h-56 object-cover img-curve-tr shadow-sm" />
+            <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=700&q=85" alt="Calm spa ambience" onerror="this.src='https://placehold.co/600x420/1E322B/C49A6C?text=Ambience'" class="w-full h-56 object-cover img-curve-bl shadow-sm" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- USE-CASE OCCASION CARDS -->
+    <section id="home-menu" class="py-20 bg-sand/70">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 reveal-on-scroll">
+        <div class="flex flex-wrap items-center justify-center gap-4 mb-8">
+          <span class="px-5 py-2 rounded-full bg-white border border-gold/30 text-xs font-bold uppercase tracking-[0.16em] text-forest shadow-sm tabular-nums">120+ Services</span>
+          <span class="px-5 py-2 rounded-full bg-forest text-goldLight border border-gold/30 text-xs font-bold uppercase tracking-[0.16em] shadow-sm tabular-nums">20+ Combos</span>
+        </div>
+
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-gold">Pick Your Moment</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-forest font-medium mt-1">Tailored to Your Day</h2>
+          <p class="text-sm text-muted mt-2">Hover any strip to preview, then click to jump straight into that exact category.</p>
+        </div>
+
+        <div class="occasion-accordion">
+          <!-- Strip 1: Sharp & Styled -->
+          <button type="button" onclick="openMenuFilter('Hair Care', 'Men', 'Grooming')" class="occasion-strip text-left bg-forestDark">
+            <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=85" alt="Sharp grooming" onerror="this.src='https://placehold.co/500x600/1E322B/C49A6C?text=Grooming'" class="absolute inset-0 w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-forestDark/95 via-forestDark/55 to-forestDark/25"></div>
+            <span class="strip-vertical-label hidden md:block absolute text-xs font-bold uppercase tracking-[0.18em] text-goldLight drop-shadow">Sharp &amp; Styled</span>
+            <div class="strip-detail absolute bottom-0 left-0 right-0 p-6 text-alabaster">
+              <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-goldLight">Everyday Fresh</p>
+              <h3 class="font-serif text-2xl sm:text-3xl mt-1 leading-tight">Sharp &amp; Styled</h3>
+              <p class="text-xs text-alabaster/90 mt-1">Precision cuts, beard shape &amp; quick refresh.</p>
+              <span class="inline-block mt-3 text-[11px] font-bold uppercase tracking-wider text-goldLight">Open Grooming →</span>
+            </div>
+          </button>
+
+          <!-- Strip 2: Marriage & Party -->
+          <button type="button" onclick="openMenuFilter('Spa & Skin', 'Women', 'Bridal & Nails')" class="occasion-strip text-left bg-forestDark">
+            <img src="https://images.unsplash.com/photo-1487412912498-0447578fcca8?auto=format&fit=crop&w=900&q=85" alt="Marriage and party glow" onerror="this.src='https://placehold.co/500x600/1E322B/C49A6C?text=Bridal'" class="absolute inset-0 w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-forestDark/95 via-forestDark/55 to-forestDark/25"></div>
+            <span class="strip-vertical-label hidden md:block absolute text-xs font-bold uppercase tracking-[0.18em] text-goldLight drop-shadow">Marriage &amp; Party</span>
+            <div class="strip-detail absolute bottom-0 left-0 right-0 p-6 text-alabaster">
+              <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-goldLight">Celebrations</p>
+              <h3 class="font-serif text-2xl sm:text-3xl mt-1 leading-tight">Marriage &amp; Party</h3>
+              <p class="text-xs text-alabaster/90 mt-1">Bridal makeovers, saree draping, gel nails &amp; glow.</p>
+              <span class="inline-block mt-3 text-[11px] font-bold uppercase tracking-wider text-goldLight">Open Bridal Menu →</span>
+            </div>
+          </button>
+
+          <!-- Strip 3: Calm & Restore -->
+          <button type="button" onclick="openMenuFilter('Spa & Skin', 'All', 'All')" class="occasion-strip text-left bg-forestDark">
+            <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=85" alt="Calm spa and repair" onerror="this.src='https://placehold.co/500x600/1E322B/C49A6C?text=Spa'" class="absolute inset-0 w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-forestDark/95 via-forestDark/55 to-forestDark/25"></div>
+            <span class="strip-vertical-label hidden md:block absolute text-xs font-bold uppercase tracking-[0.18em] text-goldLight drop-shadow">Calm &amp; Restore</span>
+            <div class="strip-detail absolute bottom-0 left-0 right-0 p-6 text-alabaster">
+              <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-goldLight">Weekend Unwind</p>
+              <h3 class="font-serif text-2xl sm:text-3xl mt-1 leading-tight">Calm &amp; Restore</h3>
+              <p class="text-xs text-alabaster/90 mt-1">Botanical hair spa, warm oil &amp; skin polish.</p>
+              <span class="inline-block mt-3 text-[11px] font-bold uppercase tracking-wider text-goldLight">Open Spa Menu →</span>
+            </div>
+          </button>
+
+          <!-- Strip 4: Tattoo & Ink -->
+          <button type="button" onclick="openMenuFilter('Tattoo & Ink', 'All', 'All')" class="occasion-strip text-left bg-forestDark">
+            <img src="https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=900&q=85" alt="Custom tattoo studio" onerror="this.src='https://placehold.co/500x600/1E322B/C49A6C?text=Tattoos'" class="absolute inset-0 w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-forestDark/95 via-forestDark/55 to-forestDark/25"></div>
+            <span class="strip-vertical-label hidden md:block absolute text-xs font-bold uppercase tracking-[0.18em] text-goldLight drop-shadow">Tattoo &amp; Ink</span>
+            <div class="strip-detail absolute bottom-0 left-0 right-0 p-6 text-alabaster">
+              <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-goldLight">Custom Art</p>
+              <h3 class="font-serif text-2xl sm:text-3xl mt-1 leading-tight">Tattoo &amp; Ink</h3>
+              <p class="text-xs text-alabaster/90 mt-1">Sterile single-use needles. From 350 INR / inch.</p>
+              <span class="inline-block mt-3 text-[11px] font-bold uppercase tracking-wider text-goldLight">Open Tattoo Menu →</span>
+            </div>
+          </button>
+
+          <!-- Strip 5: 20 Curated Combos -->
+          <button type="button" onclick="navigateTo('packages')" class="occasion-strip text-left bg-forest border border-gold/25">
+            <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-gold/15"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-forestDark/95 via-forest/70 to-forest/40"></div>
+            <span class="strip-vertical-label hidden md:block absolute text-xs font-bold uppercase tracking-[0.18em] text-goldLight drop-shadow">20 Curated Combos</span>
+            <div class="strip-detail absolute bottom-0 left-0 right-0 p-6 text-alabaster">
+              <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-goldLight">Smart Value</p>
+              <h3 class="font-serif text-2xl sm:text-3xl mt-1 leading-tight">20 Curated Combos</h3>
+              <p class="text-xs text-alabaster/90 mt-1">Save more with Men's &amp; Women's value offers.</p>
+              <span class="inline-block mt-3 text-[11px] font-bold uppercase tracking-wider text-goldLight">View Packages →</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STYLE STUDIO GLIMPSE -->
+    <section id="home-studio" class="py-16 bg-alabaster">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 reveal-on-scroll">
+        <div class="bg-white p-8 sm:p-10 img-curve-tr border border-black/5 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 flex items-center justify-center">
+            <div class="relative w-full max-w-xs bg-sand/70 p-6 rounded-2xl border border-gold/25 text-center">
+              <div class="w-36 h-36 mx-auto rounded-full bg-alabaster border border-gold/40 flex items-center justify-center shadow-inner">
+                <svg width="116" height="116" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect x="86" y="148" width="28" height="24" rx="10" fill="#E8BA92" />
+                  <ellipse cx="100" cy="110" rx="44" ry="51" fill="#E8BA92" />
+                  <path d="M48 148 Q50 84 52 78 Q60 34 100 34 Q140 34 148 78 Q150 84 152 148 Q138 164 134 146 L134 88 Q128 60 100 60 Q72 60 66 88 L66 146 Q62 164 48 148 Z" fill="#4A2C20" />
+                  <circle cx="82" cy="106" r="4" fill="#231F1D" />
+                  <circle cx="118" cy="106" r="4" fill="#231F1D" />
+                  <path d="M87 134 Q100 142 113 134" stroke="#8C4E42" stroke-width="2.6" fill="none" stroke-linecap="round" />
+                  <rect x="60" y="162" width="80" height="44" rx="22" fill="#1E322B" />
+                </svg>
+              </div>
+              <div class="mt-4 flex items-center justify-center gap-2">
+                <span class="w-4 h-4 rounded-full bg-[#1F1B18] border border-white"></span>
+                <span class="w-4 h-4 rounded-full bg-[#4A2C20] border border-white"></span>
+                <span class="w-4 h-4 rounded-full bg-[#5D1F2D] border border-white"></span>
+                <span class="w-4 h-4 rounded-full bg-[#B08955] border border-white"></span>
+              </div>
+              <p class="text-[11px] font-semibold text-forest mt-2">U Cut • Live Price Preview</p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4">
+            <p class="text-xs font-bold uppercase tracking-[0.22em] text-gold">Interactive Look Builder</p>
+            <h2 class="font-serif text-3xl sm:text-5xl text-forest font-medium leading-tight">Preview Your Cut &amp; Colour in the Style Studio.</h2>
+            <p class="text-sm text-muted max-w-xl leading-relaxed">Switch between Men and Women, explore hairstyles, skin tones, and hair shades with real Aniq INR menu pricing, and lock your favourite look straight onto your appointment.</p>
+            <button type="button" onclick="navigateTo('studio')" class="mt-2 px-7 py-3.5 rounded-full bg-forest text-white text-xs font-bold uppercase tracking-wider hover:bg-gold hover:text-forestDark transition-all shadow-md">
+              Open Style Studio →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO REVIEWS SECTION -->
+    <section id="home-reviews" class="py-20 bg-forest text-alabaster">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 reveal-on-scroll">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.22em] text-goldLight">Client Stories</p>
+            <h2 class="font-serif text-4xl sm:text-5xl text-white font-medium mt-1">Video Reviews from Kothapet</h2>
+          </div>
+          <a href="https://instagram.com/aniqstudio_kothapet" target="_blank" rel="noopener" class="text-xs font-bold uppercase tracking-wider text-goldLight hover:underline">
+            Follow @aniqstudio_kothapet →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Video Card 1 -->
+          <div class="relative overflow-hidden img-curve-tr bg-forestDark border border-white/15 group">
+            <img
+              src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=700&q=85"
+              alt="Client video review grooming"
+              onerror="this.src='https://placehold.co/500x620/12241D/C49A6C?text=Review+01'"
+              class="w-full h-80 object-cover opacity-75 group-hover:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-forestDark via-forestDark/30 to-transparent"></div>
+            <button type="button" onclick="showToast('Video reel preview: @aniqstudio_kothapet')" aria-label="Play grooming review" class="w-14 h-14 rounded-full bg-gold/90 text-forestDark flex items-center justify-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 shadow-lg hover:scale-110 transition-transform">
+              <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <div class="absolute bottom-0 left-0 right-0 p-6">
+              <p class="text-[10px] font-bold uppercase tracking-widest text-goldLight">Men's Combo • 0:42</p>
+              <p class="font-serif text-xl text-white mt-1">“Clean fade, calm vibe, and zero wait time.”</p>
+            </div>
+          </div>
+
+          <!-- Video Card 2 -->
+          <div class="relative overflow-hidden img-curve-bl bg-forestDark border border-white/15 group">
+            <img
+              src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=700&q=85"
+              alt="Client video review hair transformation"
+              onerror="this.src='https://placehold.co/500x620/12241D/C49A6C?text=Review+02'"
+              class="w-full h-80 object-cover opacity-75 group-hover:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-forestDark via-forestDark/30 to-transparent"></div>
+            <button type="button" onclick="showToast('Video reel preview: @aniqstudio_kothapet')" aria-label="Play bridal review" class="w-14 h-14 rounded-full bg-gold/90 text-forestDark flex items-center justify-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 shadow-lg hover:scale-110 transition-transform">
+              <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <div class="absolute bottom-0 left-0 right-0 p-6">
+              <p class="text-[10px] font-bold uppercase tracking-widest text-goldLight">Hair &amp; Bridal • 0:58</p>
+              <p class="font-serif text-xl text-white mt-1">“Best keratin finish I’ve had in Kothapet.”</p>
+            </div>
+          </div>
+
+          <!-- Video Card 3 -->
+          <div class="relative overflow-hidden img-curve-br bg-forestDark border border-white/15 group">
+            <img
+              src="https://images.unsplash.com/photo-1590246814883-57c511e76523?auto=format&fit=crop&w=700&q=85"
+              alt="Client video review custom tattoo"
+              onerror="this.src='https://placehold.co/500x620/12241D/C49A6C?text=Review+03'"
+              class="w-full h-80 object-cover opacity-75 group-hover:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-forestDark via-forestDark/30 to-transparent"></div>
+            <button type="button" onclick="showToast('Video reel preview: @aniqstudio_kothapet')" aria-label="Play tattoo review" class="w-14 h-14 rounded-full bg-gold/90 text-forestDark flex items-center justify-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 shadow-lg hover:scale-110 transition-transform">
+              <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <div class="absolute bottom-0 left-0 right-0 p-6">
+              <p class="text-[10px] font-bold uppercase tracking-widest text-goldLight">Tattoo Studio • 0:36</p>
+              <p class="font-serif text-xl text-white mt-1">“Super clean needle work and exact detailing.”</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PAGE 2: STYLE STUDIO ==================== -->
+  <section id="page-studio" class="page-view py-14 min-h-screen">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-gold">Interactive Look Builder</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-forest font-medium mt-1">Aniq Style Studio</h2>
+          <p class="text-sm text-muted mt-1">Select a look and hair colour. Prices pull straight from our real menu in INR.</p>
+        </div>
+        <div id="personBarStudio" class="flex flex-wrap items-center gap-2"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Live Cartoon Avatar Preview -->
+        <div class="lg:col-span-5 bg-white p-8 curve-top-right border border-black/5 shadow-sm text-center">
+          <div class="inline-flex rounded-full bg-sand p-1 mb-6">
+            <button type="button" id="studioGenderMen" onclick="setStudioGender('Men')" class="px-6 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all bg-forest text-white">Men</button>
+            <button type="button" id="studioGenderWomen" onclick="setStudioGender('Women')" class="px-6 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all text-forest">Women</button>
+          </div>
+          <div class="w-60 h-60 mx-auto rounded-full bg-alabaster border border-gold/30 flex items-center justify-center avatar-float shadow-inner overflow-hidden relative">
+            <svg id="studioAvatarSvg" width="190" height="190" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"></svg>
+            <div id="studioAppliedEmojiBadge" class="absolute bottom-2 right-2 flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/95 border border-gold/40 shadow-sm text-sm" aria-label="Applied style emojis"></div>
+          </div>
+
+          <!-- Skin Tone Selector -->
+          <div class="mt-4 flex items-center justify-center gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-muted mr-1">Skin Tone:</span>
+            <button type="button" onclick="setSkinTone('#F5D7BE')" class="w-5 h-5 rounded-full border border-black/20" style="background:#F5D7BE" aria-label="Fair skin tone"></button>
+            <button type="button" onclick="setSkinTone('#E8BA92')" class="w-5 h-5 rounded-full border border-black/20" style="background:#E8BA92" aria-label="Wheatish skin tone"></button>
+            <button type="button" onclick="setSkinTone('#C99368')" class="w-5 h-5 rounded-full border border-black/20" style="background:#C99368" aria-label="Medium brown skin tone"></button>
+            <button type="button" onclick="setSkinTone('#9B6B46')" class="w-5 h-5 rounded-full border border-black/20" style="background:#9B6B46" aria-label="Deep brown skin tone"></button>
+          </div>
+
+          <div class="mt-5 pt-5 border-t border-black/5 space-y-2">
+            <div class="flex items-center justify-between text-xs text-muted">
+              <span>Selected Cut</span>
+              <span id="studioSummaryCutName" class="font-semibold text-forest">—</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-muted">
+              <span>Beard / Grooming</span>
+              <span id="studioSummaryBeardName" class="font-semibold text-forest">—</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-muted">
+              <span>Hair Colour</span>
+              <span id="studioSummaryColorName" class="font-semibold text-forest">—</span>
+            </div>
+            <div class="flex items-center justify-between text-sm pt-2 border-t border-black/5">
+              <span class="font-semibold text-espresso">Estimated Total</span>
+              <span id="studioSummaryPrice" class="font-serif text-2xl font-bold text-forest tabular-nums">0 INR</span>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-col sm:flex-row gap-3">
+            <button type="button" onclick="lockStudioLook(false)" class="flex-1 py-3 rounded-full border border-forest text-forest text-xs font-bold uppercase tracking-wider hover:bg-sand transition-colors">
+              Save for <span class="activePersonLabel">Person 1</span>
+            </button>
+            <button type="button" onclick="lockStudioLook(true)" class="flex-1 py-3 rounded-full bg-forest text-white text-xs font-bold uppercase tracking-wider hover:bg-gold hover:text-forestDark transition-colors shadow-sm">
+              Lock &amp; Book →
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Haircut, Beard & Colour Controls (Clean Icon Tiles) -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-white p-6 sm:p-8 curve-bottom-left border border-black/5 shadow-sm">
+            <h3 class="font-serif text-2xl text-forest font-medium mb-4">1. Tap a Hairstyle Icon</h3>
+            <div id="studioCutsGrid" class="grid grid-cols-3 sm:grid-cols-5 gap-3"></div>
+          </div>
+
+          <div id="studioBeardSection" class="bg-white p-6 sm:p-8 curve-top-right border border-black/5 shadow-sm">
+            <h3 class="font-serif text-2xl text-forest font-medium mb-4">2. Beard / Shave Icon</h3>
+            <div id="studioBeardGrid" class="grid grid-cols-3 gap-3"></div>
+          </div>
+
+          <div class="bg-white p-6 sm:p-8 curve-top-right border border-black/5 shadow-sm">
+            <h3 class="font-serif text-2xl text-forest font-medium mb-4"><span id="studioColorStepNum">3</span>. Tap Hair Colour Swatch</h3>
+            <div id="studioColorsGrid" class="grid grid-cols-4 gap-3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 3: MENU & PRICES ==================== -->
+  <section id="page-menu" class="page-view py-14 min-h-screen">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-gold">Transparent Rate Card • 120+ Services • 20+ Combos</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-forest font-medium mt-1">Service Menu &amp; Prices</h2>
+          <p class="text-sm text-muted mt-1">Filter by Service Pillar → Gender → Category. All prices in INR.</p>
+        </div>
+        <div id="personBarMenu" class="flex flex-wrap items-center gap-2"></div>
+      </div>
+
+      <!-- Cascading Filters -->
+      <div class="bg-white p-5 rounded-2xl border border-black/5 shadow-sm mb-6 space-y-4">
+        <div class="flex flex-col lg:flex-row gap-4 justify-between items-stretch lg:items-center">
+          <!-- Row 1: Primary Pillar -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-muted mr-1">Service:</span>
+            <button type="button" onclick="setMenuPillar('All')" id="pillarBtnAll" class="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-forest text-white">All</button>
+            <button type="button" onclick="setMenuPillar('Hair Care')" id="pillarBtnHairCare" class="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-sand text-forest">Hair Care</button>
+            <button type="button" onclick="setMenuPillar('Spa & Skin')" id="pillarBtnSpaSkin" class="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-sand text-forest">Spa &amp; Skin</button>
+            <button type="button" onclick="setMenuPillar('Tattoo & Ink')" id="pillarBtnTattooInk" class="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-sand text-forest">Tattoo &amp; Ink</button>
+          </div>
+          <input
+            type="text"
+            id="menuSearchInput"
+            oninput="renderMenu()"
+            placeholder="Search haircut, facial, spa, tattoo, nails..."
+            class="w-full lg:w-72 px-4 py-2.5 rounded-full bg-alabaster border border-black/10 text-xs focus:outline-none focus:border-gold"
+          />
+        </div>
+
+        <!-- Row 2: Gender Filter -->
+        <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-black/5">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-muted mr-1">For:</span>
+          <button type="button" onclick="setMenuGenderFilter('All')" id="genderFilterBtnAll" class="px-4 py-1.5 rounded-full text-xs font-bold bg-forest text-white">All</button>
+          <button type="button" onclick="setMenuGenderFilter('Men')" id="genderFilterBtnMen" class="px-4 py-1.5 rounded-full text-xs font-bold bg-sand text-forest">Men</button>
+          <button type="button" onclick="setMenuGenderFilter('Women')" id="genderFilterBtnWomen" class="px-4 py-1.5 rounded-full text-xs font-bold bg-sand text-forest">Women</button>
+        </div>
+      </div>
+
+      <div id="menuCategoryPills" class="flex flex-wrap gap-2 mb-6"></div>
+      <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 4: PACKAGES & COMBOS ==================== -->
+  <section id="page-packages" class="page-view py-14 min-h-screen">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-gold">Special Offers</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-forest font-medium mt-1">Combo Offers &amp; Packages</h2>
+          <p class="text-sm text-muted mt-1">Choose a combo offer per person — save more compared to individual rates.</p>
+        </div>
+        <div id="personBarPackages" class="flex flex-wrap items-center gap-2"></div>
+      </div>
+
+      <div class="flex gap-2 mb-8">
+        <button type="button" onclick="setPkgGender('Men')" id="pkgBtnMen" class="px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-forest text-white">Men's 10 Combos</button>
+        <button type="button" onclick="setPkgGender('Women')" id="pkgBtnWomen" class="px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-sand text-forest">Women's 10 Combos</button>
+      </div>
+
+      <div id="packagesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 5: BOOK VISIT ==================== -->
+  <section id="page-book" class="page-view py-14 min-h-screen">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="mb-8">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-gold">Multi-Person Reservation</p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-forest font-medium mt-1">Book Your Visit</h2>
+        <p class="text-sm text-muted mt-1">Add one or more guests, review services or combos per person, and pay at the salon.</p>
+      </div>
+
+      <!-- How Booking Works (Moved to Book Page) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+        <div class="bg-white p-5 curve-top-right border border-black/5 shadow-sm">
+          <p class="text-xs font-bold text-gold">STEP 01</p>
+          <p class="font-serif text-xl text-forest mt-1">Pick Services / Combos</p>
+          <p class="text-xs text-muted mt-1">Assign separately for each guest using Studio, Menu, or Packages.</p>
+        </div>
+        <div class="bg-white p-5 curve-bottom-left border border-black/5 shadow-sm">
+          <p class="text-xs font-bold text-gold">STEP 02</p>
+          <p class="font-serif text-xl text-forest mt-1">Select Date &amp; Slot</p>
+          <p class="text-xs text-muted mt-1">Choose your preferred day and time (8:00 AM – 10:00 PM).</p>
+        </div>
+        <div class="bg-white p-5 curve-bottom-right border border-black/5 shadow-sm">
+          <p class="text-xs font-bold text-gold">STEP 03</p>
+          <p class="font-serif text-xl text-forest mt-1">Get Digital Pass</p>
+          <p class="text-xs text-muted mt-1">Instant pass generated with Pay at Salon Only — zero advance.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Guests Summary -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl text-forest">Guests &amp; Selections</h3>
+            <button type="button" onclick="addPerson()" class="px-4 py-2 rounded-full bg-sand text-forest text-xs font-bold hover:bg-gold hover:text-forestDark transition-colors">
+              + Add Another Person
+            </button>
+          </div>
+          <div id="bookGuestsContainer" class="space-y-4"></div>
+        </div>
+
+        <!-- Right: Schedule & Confirm Form -->
+        <form id="bookForm" onsubmit="confirmBooking(event)" class="lg:col-span-5 bg-white p-6 sm:p-8 curve-top-right border border-black/5 shadow-sm space-y-5">
+          <h3 class="font-serif text-2xl text-forest">Appointment Details</h3>
+
+          <div>
+            <label for="bookDate" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Preferred Date</label>
+            <input type="date" id="bookDate" required class="w-full px-4 py-2.5 rounded-xl bg-alabaster border border-black/10 text-sm focus:outline-none focus:border-gold" />
+          </div>
+
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-muted mb-2">Preferred Time Slot</p>
+            <div id="timeSlotsGrid" class="grid grid-cols-3 gap-2"></div>
+          </div>
+
+          <div>
+            <label for="bookContactName" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Your Name</label>
+            <input type="text" id="bookContactName" required placeholder="Full name" class="w-full px-4 py-2.5 rounded-xl bg-alabaster border border-black/10 text-sm focus:outline-none focus:border-gold" />
+          </div>
+
+          <div>
+            <label for="bookContactPhone" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Mobile Number</label>
+            <input type="tel" id="bookContactPhone" required placeholder="10-digit number" class="w-full px-4 py-2.5 rounded-xl bg-alabaster border border-black/10 text-sm focus:outline-none focus:border-gold" />
+          </div>
+
+          <div class="pt-4 border-t border-black/5 flex items-center justify-between">
+            <div>
+              <p class="text-xs text-muted">Payment Mode</p>
+              <p class="text-sm font-bold text-forest">Pay at Salon Only</p>
+            </div>
+            <div class="text-right">
+              <p class="text-xs text-muted">Estimated Total</p>
+              <p id="bookGrandTotal" class="font-serif text-3xl font-bold text-forest tabular-nums">0 INR</p>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-4 rounded-full bg-forest text-white text-xs font-bold uppercase tracking-wider hover:bg-gold hover:text-forestDark transition-all shadow-md">
+            Confirm &amp; Generate Pass →
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 6: MY PASSES ==================== -->
+  <section id="page-passes" class="page-view py-14 min-h-screen">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="mb-8">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-gold">Saved Reservations</p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-forest font-medium mt-1">My Digital Passes</h2>
+        <p class="text-sm text-muted mt-1">Organized by date. Show your pass at Aniq Studio, Kothapet. Pay at the salon.</p>
+      </div>
+      <div id="passesContainer" class="space-y-6"></div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER WITH EMBEDDED GOOGLE MAP ==================== -->
+  <footer id="footer-location" class="bg-forestDark text-alabaster pt-16 pb-10 border-t border-gold/25">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+      <!-- Brand Info -->
+      <div class="lg:col-span-3 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/50 flex items-center justify-center">
+            <svg width="24" height="24" viewBox="0 0 40 40" fill="none">
+              <rect x="2" y="2" width="36" height="36" rx="8" stroke="#C49A6C" stroke-width="1.2" stroke-opacity="0.6"/>
+              <path d="M20 7L31 31H26.8L24.2 25.1H15.8L13.2 31H9L20 7ZM17.2 21.6H22.8L20 14.9L17.2 21.6Z" fill="#C49A6C"/>
+              <path d="M12 31H28" stroke="#FAF7F2" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.7"/>
+            </svg>
+          </span>
+          <div>
+            <span class="block font-serif text-2xl font-semibold tracking-[0.14em] text-white leading-none">ANIQ</span>
+            <span class="block text-[9px] uppercase tracking-[0.24em] text-goldLight mt-0.5">Studios • Kothapet</span>
+          </div>
+        </div>
+        <p class="text-xs text-white/75 leading-relaxed">
+          Unisex Beauty Saloon &amp; Tattoos<br />
+          Kothapet, beside Homecare International, Hyderabad.<br />
+          Open Daily • 8:00 AM – 10:00 PM
+        </p>
+        <div class="text-xs space-y-1">
+          <p><a href="tel:9966399942" class="text-goldLight hover:underline">Phone: 9966399942</a></p>
+          <p class="text-white/75">Instagram: @aniqstudio_kothapet</p>
+        </div>
+      </div>
+
+      <!-- Quick Links (All Pages) -->
+      <div class="lg:col-span-2">
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-gold mb-4">Quick Links</p>
+        <ul class="space-y-2.5 text-xs text-white/80">
+          <li><button type="button" onclick="navigateTo('home')" class="hover:text-gold transition-colors">Home</button></li>
+          <li><button type="button" onclick="navigateTo('studio')" class="hover:text-gold transition-colors">Style Studio</button></li>
+          <li><button type="button" onclick="navigateTo('menu')" class="hover:text-gold transition-colors">Menu &amp; Prices</button></li>
+          <li><button type="button" onclick="navigateTo('packages')" class="hover:text-gold transition-colors">Combo Offers</button></li>
+          <li><button type="button" onclick="navigateTo('book')" class="hover:text-gold transition-colors">Book Visit</button></li>
+          <li><button type="button" onclick="navigateTo('passes')" class="hover:text-gold transition-colors">My Passes</button></li>
+        </ul>
+      </div>
+
+      <!-- Home Page Sections -->
+      <div class="lg:col-span-2">
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-gold mb-4">Home Sections</p>
+        <ul class="space-y-2.5 text-xs text-white/80">
+          <li><button type="button" onclick="jumpToHomeSection('home-overview')" class="hover:text-gold transition-colors">Overview</button></li>
+          <li><button type="button" onclick="jumpToHomeSection('home-ratings')" class="hover:text-gold transition-colors">Ratings &amp; Trust</button></li>
+          <li><button type="button" onclick="jumpToHomeSection('home-about')" class="hover:text-gold transition-colors">4 Service Worlds</button></li>
+          <li><button type="button" onclick="jumpToHomeSection('home-quality')" class="hover:text-gold transition-colors">Quality Standards</button></li>
+          <li><button type="button" onclick="jumpToHomeSection('home-menu')" class="hover:text-gold transition-colors">Pick Your Moment</button></li>
+          <li><button type="button" onclick="jumpToHomeSection('home-reviews')" class="hover:text-gold transition-colors">Video Reviews</button></li>
+          <li><button type="button" onclick="document.getElementById('footer-location').scrollIntoView({behavior:'smooth'})" class="hover:text-gold transition-colors">Location &amp; Map</button></li>
+        </ul>
+      </div>
+
+      <!-- Embedded Google Map -->
+      <div class="lg:col-span-5">
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-gold mb-4">Find Us in Kothapet</p>
+        <div class="overflow-hidden curve-top-right border border-gold/30 h-52 bg-forest">
+          <iframe
+            title="Aniq Unisex Beauty Saloon Kothapet Map"
+            src="https://maps.google.com/maps?q=Homecare%20International%20Kothapet%20Hyderabad&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            class="w-full h-full border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-[11px] text-white/60">
+      <p>© 2026 ANIQ Unisex Beauty Saloon &amp; Tattoos. All rights reserved.</p>
+      <p>Prices shown in INR • Confirm latest prices at salon • Pay at Salon Only</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] hidden px-6 py-3 rounded-full bg-forest text-white text-xs font-semibold shadow-xl border border-gold/40"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // ---------- COMPLETE MENU DATA (From Supplied Catalogue, INR Only) ----------
+    const MENU_DATA = {
+      Men: {
+        Grooming: [
+          { id: 'm-g1', name: 'Any Hair Cut', price: 169 },
+          { id: 'm-g2', name: 'Shaving / Trimming', price: 100 },
+          { id: 'm-g3', name: 'Hair Wash', price: 99 },
+          { id: 'm-g4', name: 'Hair Straightening', price: 3000 },
+          { id: 'm-g5', name: 'Hair Keratin', price: 3000 },
+          { id: 'm-g6', name: 'Hair Highlights', price: 1999 },
+          { id: 'm-g7', name: 'Hair Perming / Curly', price: 3999 },
+          { id: 'm-g8', name: 'Hair Botox + Styling', price: 4999 }
+        ],
+        'D-Tan': [
+          { id: 'm-d1', name: 'Only Face', price: 249 },
+          { id: 'm-d2', name: 'Only Neck', price: 149 },
+          { id: 'm-d3', name: 'O3 (Face)', price: 400 },
+          { id: 'm-d4', name: 'Raaga (Face)', price: 349 },
+          { id: 'm-d5', name: 'Face & Neck (Nature)', price: 500 },
+          { id: 'm-d6', name: 'Half Hands', price: 449 },
+          { id: 'm-d7', name: 'Full Hands', price: 999 },
+          { id: 'm-d8', name: 'Full Body', price: 2999 },
+          { id: 'm-d9', name: 'Feet', price: 349 },
+          { id: 'm-d10', name: 'Legs', price: 1499 }
+        ],
+        Facials: [
+          { id: 'm-f1', name: 'Face Scrub', price: 249 },
+          { id: 'm-f2', name: 'Face Scrub With Steam', price: 349 },
+          { id: 'm-f3', name: 'Fruit Facial', price: 999 },
+          { id: 'm-f4', name: 'Gold Facial', price: 1549 },
+          { id: 'm-f5', name: 'Diamond Facial', price: 1799 },
+          { id: 'm-f6', name: 'Lotus Facial', price: 1549 },
+          { id: 'm-f7', name: 'Shahnaz Gold Facial', price: 2499 },
+          { id: 'm-f8', name: 'Shahnaz Diamond Facial', price: 2999 },
+          { id: 'm-f9', name: 'Bridal Special (O3)', price: 3999 },
+          { id: 'm-f10', name: 'Special Hydra', price: 2549 }
+        ],
+        'Clean Ups': [
+          { id: 'm-c1', name: 'Basic Clean Up', price: 600 },
+          { id: 'm-c2', name: 'Advanced Clean Up', price: 999 }
+        ],
+        Tattoos: [
+          { id: 'm-t1', name: 'Tattoo (Per Inch)', price: 350 },
+          { id: 'm-t2', name: 'Name Tattoo (starting)', price: 999 },
+          { id: 'm-t3', name: 'Band Tattoo', price: 3999 },
+          { id: 'm-t4', name: 'Face / Portrait Tattoo (starting)', price: 4999 },
+          { id: 'm-t5', name: 'Color Tattoo (starting)', price: 499 },
+          { id: 'm-t6', name: 'Temporary Tattoo (pen ink)', price: 199 }
+        ],
+        'Hair Colours': [
+          { id: 'm-hc1', name: 'Natural Black (Gel)', price: 249 },
+          { id: 'm-hc2', name: 'Beard (Gel)', price: 149 },
+          { id: 'm-hc3', name: 'Streax Natural Black', price: 349 },
+          { id: 'm-hc4', name: 'Streax Burgundy', price: 349 },
+          { id: 'm-hc5', name: 'Matrix Natural Black', price: 499 },
+          { id: 'm-hc6', name: 'Revlon Natural Black', price: 449 },
+          { id: 'm-hc7', name: 'Loreal Natural Black', price: 549 },
+          { id: 'm-hc8', name: 'Loreal Inoa Natural Black', price: 649 }
+        ],
+        Piercing: [
+          { id: 'm-p1', name: 'Each One Piercing', price: 499 },
+          { id: 'm-p2', name: 'Two Ears Piercing', price: 899 },
+          { id: 'm-p3', name: 'Nose Piercing', price: 699 },
+          { id: 'm-p4', name: 'Bugadi Piercing', price: 1999 }
+        ],
+        'Hair Spa & Oil': [
+          { id: 'm-s1', name: 'Head Oil Massage (Basic)', price: 149 },
+          { id: 'm-s2', name: 'Warm Oil Massage & Head Wash', price: 349 },
+          { id: 'm-s3', name: 'Hair Spa (Basic)', price: 649 },
+          { id: 'm-s4', name: 'Hair Spa (Matrix)', price: 799 },
+          { id: 'm-s5', name: 'Hair Spa (Loreal)', price: 1199 },
+          { id: 'm-s6', name: 'Hair Spa (Schozcoff)', price: 1499 },
+          { id: 'm-s7', name: 'Loreal Anti Dandruff Spa', price: 1999 }
+        ],
+        'Mani & Pedi': [
+          { id: 'm-mp1', name: 'Basic Manicure', price: 399 },
+          { id: 'm-mp2', name: 'Advanced Manicure', price: 799 },
+          { id: 'm-mp3', name: 'Luxury Manicure', price: 999 },
+          { id: 'm-mp4', name: 'Basic Pedicure', price: 699 },
+          { id: 'm-mp5', name: 'Advanced Pedicure', price: 1199 },
+          { id: 'm-mp6', name: 'Luxury Pedicure', price: 1499 }
+        ]
+      },
+      Women: {
+        Threading: [
+          { id: 'w-th1', name: 'Eyebrows', price: 59 },
+          { id: 'w-th2', name: 'Upper Lip', price: 49 },
+          { id: 'w-th3', name: 'Chin', price: 49 },
+          { id: 'w-th4', name: 'Forehead', price: 59 },
+          { id: 'w-th5', name: 'Side Locks', price: 59 },
+          { id: 'w-th6', name: 'Full Chin', price: 70 },
+          { id: 'w-th7', name: 'Full Face (without Eyebrows)', price: 300 }
+        ],
+        'Hair Cuts & Styling': [
+          { id: 'w-h1', name: 'Straight Cut (without Wash)', price: 349 },
+          { id: 'w-h2', name: 'U Cut (without Wash)', price: 399 },
+          { id: 'w-h3', name: 'V Cut (without Wash)', price: 499 },
+          { id: 'w-h4', name: 'Long Layer Cut', price: 649 },
+          { id: 'w-h5', name: 'Multi Layer Cut (No Setting)', price: 700 },
+          { id: 'w-h6', name: 'Feather Cut', price: 800 },
+          { id: 'w-h7', name: 'Step Cut (with Hair Wash)', price: 999 },
+          { id: 'w-h8', name: 'Layer (Creative Haircut)', price: 1200 },
+          { id: 'w-h9', name: 'Baby Cut (with Hair Wash)', price: 450 },
+          { id: 'w-h10', name: 'Basic Blow Dry', price: 600 },
+          { id: 'w-h11', name: 'Ironing (starting)', price: 1800 },
+          { id: 'w-h12', name: 'Tongs', price: 2200 }
+        ],
+        'Facials & D-Tan': [
+          { id: 'w-f1', name: 'D-Tan Only Face', price: 350 },
+          { id: 'w-f2', name: 'D-Tan O3 (Face)', price: 450 },
+          { id: 'w-f3', name: 'D-Tan Full Body', price: 1999 },
+          { id: 'w-f4', name: 'Pearl Facial', price: 1049 },
+          { id: 'w-f5', name: 'Gold Facial', price: 1599 },
+          { id: 'w-f6', name: 'Diamond Facial', price: 1799 },
+          { id: 'w-f7', name: 'Charcoal Facial', price: 2199 },
+          { id: 'w-f8', name: 'O3+ Professional', price: 3499 },
+          { id: 'w-f9', name: 'Hydra Facial (Starting)', price: 3499 },
+          { id: 'w-f10', name: 'Bridal Facial', price: 4499 }
+        ],
+        'Hair Colour & Spa': [
+          { id: 'w-c1', name: 'Root Touchup', price: 1400 },
+          { id: 'w-c2', name: 'Global Hair Color (Small)', price: 1500 },
+          { id: 'w-c3', name: 'Global Hair Color (Medium)', price: 1800 },
+          { id: 'w-c4', name: 'Global Hair Color (Long)', price: 2200 },
+          { id: 'w-c5', name: 'Fashion Global (Small)', price: 2999 },
+          { id: 'w-c6', name: 'Fashion Global (Medium)', price: 3999 },
+          { id: 'w-c7', name: 'Full Highlights Global (Small)', price: 3500 },
+          { id: 'w-c8', name: 'Keratin / Botox (Up to Shoulder)', price: 4999 },
+          { id: 'w-c9', name: 'Smoothening (Small)', price: 5000 },
+          { id: 'w-c10', name: 'Luxury Hair Spa', price: 2999 }
+        ],
+        'Waxing & Polishing': [
+          { id: 'w-w1', name: 'Under Arms Wax', price: 249 },
+          { id: 'w-w2', name: 'Full Arms Wax', price: 699 },
+          { id: 'w-w3', name: 'Full Legs Wax', price: 1199 },
+          { id: 'w-w4', name: 'Full Body Wax', price: 4499 },
+          { id: 'w-w5', name: 'Body Polishing Full Hands', price: 1200 },
+          { id: 'w-w6', name: 'Body Polishing Full Legs', price: 2000 },
+          { id: 'w-w7', name: 'Body Polishing Full Body', price: 4999 }
+        ],
+        'Bridal & Nails': [
+          { id: 'w-b1', name: 'Party Makeup', price: 4500 },
+          { id: 'w-b2', name: 'Engagement Makeup', price: 5000 },
+          { id: 'w-b3', name: 'Bridal Makeover (Indoor)', price: 10000 },
+          { id: 'w-b4', name: 'Bridal Makeover (Outdoor)', price: 13000 },
+          { id: 'w-b5', name: 'Saree Draping', price: 1499 },
+          { id: 'w-n1', name: 'Gel Nail Polish', price: 899 },
+          { id: 'w-n2', name: 'Gel / Acrylic Nail Extensions', price: 2549 }
+        ]
+      }
+    };
+
+    // ---------- ALL 20 COMBO OFFERS ----------
+    const COMBOS = {
+      Men: [
+        { id: 'mc1', title: 'Combo 1', desc: 'Haircut + Trimming', price: 199, orig: 270 },
+        { id: 'mc2', title: 'Combo 2', desc: 'Haircut + Shape + Headwash + Oil', price: 399, orig: 420 },
+        { id: 'mc3', title: 'Combo 3', desc: 'Haircut + Shape + Headwash + D Tan', price: 499, orig: 620 },
+        { id: 'mc4', title: 'Combo 4', desc: 'Haircut + Shape + Headwash + Basic Pedicure', price: 749, orig: 969 },
+        { id: 'mc5', title: 'Combo 5', desc: 'Haircut + Shape + Headwash + D Tan & Scrub', price: 699, orig: 869 },
+        { id: 'mc6', title: 'Combo 6', desc: 'Haircut + Shape + Headwash + Pedicure & Manicure', price: 1099, orig: 1367 },
+        { id: 'mc7', title: 'Combo 7', desc: 'Haircut + Shape + Headwash + Basic Facial', price: 999, orig: 1279 },
+        { id: 'mc8', title: 'Combo 8', desc: 'Haircut + Shape + Headwash + Duo Diamond Facial', price: 1699, orig: 2068 },
+        { id: 'mc9', title: 'Combo 9', desc: 'Haircut + Shape + Headwash + Gold Facial', price: 1549, orig: 1818 },
+        { id: 'mc10', title: 'Combo 10', desc: 'Tattoo Special Offer', price: 349, orig: 370 }
+      ],
+      Women: [
+        { id: 'wc1', title: 'Combo 1', desc: 'Eyebrow + Scrub with Steam + D-Tan + Hair Wash', price: 799, orig: 1049 },
+        { id: 'wc2', title: 'Combo 2', desc: 'Basic Pedicure + Basic Manicure + Nail Polish + Eyebrows', price: 899, orig: 1199 },
+        { id: 'wc3', title: 'Combo 3 (RICA)', desc: 'Full Hands Wax + Half Legs Wax + Underarms + D-Tan', price: 999, orig: 1199 },
+        { id: 'wc4', title: 'Combo 4', desc: 'Eyebrow + Fruit Facial + Hair Wash', price: 999, orig: 1199 },
+        { id: 'wc5', title: 'Combo 5', desc: 'Basic Haircut + Basic Hair Spa + Eyebrow + D-Tan', price: 1199, orig: 1650 },
+        { id: 'wc6', title: 'Combo 6', desc: 'Eyebrow + Any Oil Massage + Any Hair Cut + Premium D-Tan', price: 1500, orig: 1950 },
+        { id: 'wc7', title: 'Combo 7', desc: 'Eyebrow + Premium Manicure + Premium Pedicure + Premium D-Tan', price: 1599, orig: 2000 },
+        { id: 'wc8', title: 'Combo 8', desc: 'Eyebrow + Any Advance Facial + Raaga Face & Neck D-Tan + Hair Spa', price: 3000, orig: 4150 },
+        { id: 'wc9', title: 'Combo 9', desc: 'Any Advance Facial + Full Legs Wax + Full Hands Wax + Underarms', price: 2599, orig: 3150 },
+        { id: 'wc10', title: 'Combo 10', desc: 'Eyebrow + O3+ Facial + O3+ D-Tan + Any Hair Cut', price: 4999, orig: 6450 }
+      ]
+    };
+
+    // ---------- STYLE STUDIO OPTIONS ----------
+    const STUDIO_CUTS = {
+      Men: [
+        { name: 'Full Hair (Classic)', emoji: '💇‍♂️', price: 169, path: 'M55 82 Q100 32 145 82 Q142 62 125 56 Q100 45 75 56 Q58 62 55 82 Z' },
+        { name: 'Short Hair / Fade', emoji: '✂️', price: 169, path: 'M62 80 Q100 42 138 80 Q132 62 100 58 Q68 62 62 80 Z' },
+        { name: 'Hair Perming / Curly', emoji: '🌀', price: 3999, path: 'M52 84 C48 56 70 36 100 36 C130 36 152 56 148 84 Q138 64 120 62 Q100 50 80 62 Q62 64 52 84 Z' },
+        { name: 'Hair Straightening', emoji: '✨', price: 3000, path: 'M56 80 Q65 44 100 44 Q135 44 144 80 L138 64 Q100 54 62 64 Z' },
+        { name: 'Hair Keratin', emoji: '💎', price: 3000, path: 'M54 82 Q70 40 100 42 Q130 40 146 82 Q130 58 100 56 Q70 58 54 82 Z' }
+      ],
+      Women: [
+        { name: 'Straight Cut', emoji: '💇‍♀️', price: 349, path: 'M46 156 L48 84 Q55 34 100 34 Q145 34 152 84 L154 156 L138 156 L138 92 Q130 62 100 62 Q70 62 62 92 L62 156 Z' },
+        { name: 'U Cut', emoji: '〰️', price: 399, path: 'M48 148 Q50 84 52 78 Q60 34 100 34 Q140 34 148 78 Q150 84 152 148 Q138 164 134 146 L134 88 Q128 60 100 60 Q72 60 66 88 L66 146 Q62 164 48 148 Z' },
+        { name: 'Ponytail Styling', emoji: '👱‍♀️', price: 450, path: 'M58 84 Q60 36 100 36 Q140 36 142 84 Q128 58 100 58 Q72 58 58 84 Z M142 66 Q168 62 174 102 Q178 130 162 146 Q156 122 152 104 Q148 82 138 78 Z' },
+        { name: 'Long Layer Cut', emoji: '🌊', price: 649, path: 'M44 162 Q42 96 52 74 Q64 32 100 32 Q136 32 148 74 Q158 96 156 162 L136 150 L132 90 Q124 62 100 62 Q76 62 68 90 L64 150 Z' },
+        { name: 'Step Cut (with Wash)', emoji: '✨', price: 999, path: 'M44 152 L48 122 L52 80 Q62 32 100 32 Q138 32 148 80 L152 122 L156 152 L136 142 L132 88 Q124 60 100 60 Q76 60 68 88 L64 142 Z' }
+      ]
+    };
+
+    const STUDIO_BEARDS = [
+      { id: 'full', name: 'Full Beard', emoji: '🧔‍♂️', price: 0, opacity: 0.85 },
+      { id: 'trim', name: 'Trim / Sculpt', emoji: '✂️', price: 100, opacity: 0.45 },
+      { id: 'shave', name: 'Clean Shave', emoji: '🪒', price: 100, opacity: 0 }
+    ];
+
+    const STUDIO_COLORS = {
+      Men: [
+        { name: 'No Colour (Natural)', emoji: '⚫', price: 0, hex: '#1F1B18' },
+        { name: 'Natural Black (Gel)', emoji: '🖤', price: 249, hex: '#111111' },
+        { name: 'Streax Burgundy', emoji: '🍷', price: 349, hex: '#5D1F2D' },
+        { name: 'Loreal Natural Black', emoji: '✨', price: 549, hex: '#1A1817' }
+      ],
+      Women: [
+        { name: 'No Colour (Natural)', emoji: '⚫', price: 0, hex: '#231D1A' },
+        { name: 'Global Hair Color (Small)', emoji: '🤎', price: 1500, hex: '#4A2C20' },
+        { name: 'Fashion Global (Small)', emoji: '🍒', price: 2999, hex: '#7A3E36' },
+        { name: 'Full Highlights (Small)', emoji: '🌟', price: 3500, hex: '#B08955' }
+      ]
+    };
+
+    const TIME_SLOTS = ['09:00 AM', '10:30 AM', '12:00 PM', '02:00 PM', '04:00 PM', '05:30 PM', '07:00 PM', '08:30 PM'];
+
+    // ---------- STATE ----------
+    let persons = [{ id: 1, name: 'Person 1', items: [] }];
+    let activePersonId = 1;
+    let studioGender = 'Men';
+    let studioCutIdx = 0;
+    let studioBeardIdx = 0;
+    let studioColorIdx = 0;
+    let studioSkinTone = '#E8BA92';
+    let menuPillar = 'All';
+    let menuGenderFilter = 'All';
+    let menuCategory = 'All';
+    let pkgGender = 'Men';
+    let selectedSlot = TIME_SLOTS[1];
+    let passes = [];
+
+    const fmtINR = (n) => Number(n || 0).toLocaleString('en-IN') + ' INR';
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    // ---------- NAVIGATION ----------
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-view').forEach((el) => el.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav-link').forEach((btn) => {
+        btn.classList.toggle('text-gold', btn.dataset.nav === pageId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (pageId === 'book') renderBook();
+      if (pageId === 'passes') renderPasses();
+    }
+
+    function jumpToHomeSection(sectionId) {
+      navigateTo('home');
+      setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 120);
+    }
+
+    function toggleMobileMenu() {
+      const m = document.getElementById('mobileMenu');
+      if (m) m.classList.toggle('hidden');
+    }
+
+    // ---------- PERSONS ----------
+    function getActivePerson() {
+      return persons.find((p) => p.id === activePersonId) || persons[0];
+    }
+
+    function addPerson() {
+      const nextId = persons.length ? Math.max(...persons.map((p) => p.id)) + 1 : 1;
+      persons.push({ id: nextId, name: 'Person ' + nextId, items: [] });
+      activePersonId = nextId;
+      renderAllPersonBars();
+      renderBook();
+      showToast('Added Person ' + nextId);
+    }
+
+    function setActivePerson(id) {
+      activePersonId = id;
+      renderAllPersonBars();
+      renderMenu();
+      renderPackages();
+    }
+
+    function renderAllPersonBars() {
+      const html =
+        persons
+          .map(
+            (p) => `
+        <button type="button" onclick="setActivePerson(${p.id})"
+          class="px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
+            p.id === activePersonId ? 'bg-forest text-white shadow-sm' : 'bg-sand text-forest hover:bg-gold/30'
+          }">
+          ${p.name} (${p.items.length})
+        </button>`
+          )
+          .join('') +
+        `<button type="button" onclick="addPerson()" class="px-3 py-1.5 rounded-full border border-dashed border-forest/35 text-xs font-bold text-forest hover:bg-sand">+ Guest</button>`;
+
+      ['personBarStudio', 'personBarMenu', 'personBarPackages'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = html;
+      });
+      document.querySelectorAll('.activePersonLabel').forEach((el) => {
+        el.textContent = getActivePerson().name;
+      });
+      updateBadges();
+    }
+
+    function updateBadges() {
+      const totalItems = persons.reduce((sum, p) => sum + p.items.length, 0);
+      const bookBadge = document.getElementById('navBookCount');
+      const passBadge = document.getElementById('navPassCount');
+      if (bookBadge) bookBadge.textContent = totalItems;
+      if (passBadge) passBadge.textContent = passes.filter((x) => x.status !== 'Cancelled').length;
+    }
+
+    // ---------- STYLE STUDIO ----------
+    function setStudioGender(g) {
+      studioGender = g;
+      studioCutIdx = 0;
+      studioBeardIdx = 0;
+      studioColorIdx = 0;
+      const mBtn = document.getElementById('studioGenderMen');
+      const wBtn = document.getElementById('studioGenderWomen');
+      if (mBtn && wBtn) {
+        mBtn.className = 'px-6 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all ' + (g === 'Men' ? 'bg-forest text-white' : 'text-forest');
+        wBtn.className = 'px-6 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all ' + (g === 'Women' ? 'bg-forest text-white' : 'text-forest');
+      }
+      renderStudio();
+    }
+
+    function setSkinTone(hex) {
+      studioSkinTone = hex;
+      renderStudio();
+    }
+
+    function renderStudio() {
+      const cutEl = document.getElementById('studioSummaryCutName');
+      if (!cutEl) return;
+
+      const cut = STUDIO_CUTS[studioGender][studioCutIdx];
+      const beardObj = studioGender === 'Men' ? STUDIO_BEARDS[studioBeardIdx] : null;
+      const col = STUDIO_COLORS[studioGender][studioColorIdx];
+      const total = cut.price + (beardObj ? beardObj.price : 0) + col.price;
+
+      cutEl.textContent = `${cut.emoji} ${cut.name}`;
+      const beardEl = document.getElementById('studioSummaryBeardName');
+      if (beardEl) beardEl.textContent = beardObj ? `${beardObj.emoji} ${beardObj.name}` : '—';
+      document.getElementById('studioSummaryColorName').textContent = `${col.emoji} ${col.name}`;
+      document.getElementById('studioSummaryPrice').textContent = fmtINR(total);
+
+      const beardSection = document.getElementById('studioBeardSection');
+      const colorStepNum = document.getElementById('studioColorStepNum');
+      if (beardSection) beardSection.classList.toggle('hidden', studioGender !== 'Men');
+      if (colorStepNum) colorStepNum.textContent = studioGender === 'Men' ? '3' : '2';
+
+      // Draw Enhanced SVG Cartoon Avatar
+      const svg = document.getElementById('studioAvatarSvg');
+      const beard = studioGender === 'Men' && beardObj && beardObj.opacity > 0
+        ? `<path d="M62 122 Q68 158 100 162 Q132 158 138 122 Q128 144 100 146 Q72 144 62 122 Z" fill="${col.hex}" opacity="${beardObj.opacity}" />`
+        : '';
+      svg.innerHTML = `
+        <rect x="86" y="148" width="28" height="24" rx="10" fill="${studioSkinTone}" />
+        <ellipse cx="100" cy="110" rx="44" ry="51" fill="${studioSkinTone}" />
+        ${beard}
+        <path d="${cut.path}" fill="${col.hex}" />
+        <path d="M73 96 Q82 91 91 96" stroke="#231F1D" stroke-width="2.6" fill="none" stroke-linecap="round" />
+        <path d="M109 96 Q118 91 127 96" stroke="#231F1D" stroke-width="2.6" fill="none" stroke-linecap="round" />
+        <circle cx="82" cy="106" r="4.2" fill="#231F1D" />
+        <circle cx="118" cy="106" r="4.2" fill="#231F1D" />
+        <circle cx="83.5" cy="104.5" r="1.2" fill="#FFFFFF" />
+        <circle cx="119.5" cy="104.5" r="1.2" fill="#FFFFFF" />
+        <path d="M98 112 L96 123 L103 123" stroke="#000000" stroke-opacity="0.18" stroke-width="2" fill="none" stroke-linecap="round" />
+        <path d="M87 134 Q100 142 113 134" stroke="#8C4E42" stroke-width="2.6" fill="none" stroke-linecap="round" />
+        <rect x="60" y="162" width="80" height="44" rx="22" fill="#1E322B" />
+      `;
+
+      const appliedBadge = document.getElementById('studioAppliedEmojiBadge');
+      if (appliedBadge) {
+        appliedBadge.innerHTML = [cut.emoji, beardObj ? beardObj.emoji : '', col.emoji]
+          .filter(Boolean)
+          .map((e) => `<span>${e}</span>`)
+          .join('');
+      }
+
+      // Cut buttons (Exact SVG Hair Shape Preview Tiles tinted with active color)
+      document.getElementById('studioCutsGrid').innerHTML = STUDIO_CUTS[studioGender]
+        .map(
+          (c, i) => `
+          <button type="button" onclick="studioCutIdx=${i}; renderStudio();"
+            title="${c.name} — ${fmtINR(c.price)}"
+            aria-label="${c.name}"
+            class="p-3 rounded-2xl border flex flex-col items-center justify-center gap-1.5 transition-all ${
+              i === studioCutIdx ? 'border-gold bg-forest/5 shadow-md scale-[1.03]' : 'border-black/10 hover:border-gold/60 bg-alabaster'
+            }">
+            <span class="w-14 h-14 rounded-xl bg-white border border-black/5 flex items-center justify-center overflow-hidden shadow-inner">
+              <svg width="52" height="52" viewBox="30 20 155 155" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <ellipse cx="100" cy="110" rx="40" ry="46" fill="${studioSkinTone}" opacity="0.28" />
+                <path d="${c.path}" fill="${col.hex}" />
+              </svg>
+            </span>
+            <span class="text-[10px] font-bold text-forest leading-tight text-center">${c.name.split(' (')[0]}</span>
+            <span class="text-[9px] font-semibold text-muted tabular-nums">${fmtINR(c.price)}</span>
+          </button>`
+        )
+        .join('');
+
+      // Beard buttons (Clean Icon Tiles — Men only)
+      const beardGrid = document.getElementById('studioBeardGrid');
+      if (beardGrid && studioGender === 'Men') {
+        beardGrid.innerHTML = STUDIO_BEARDS.map(
+          (b, i) => `
+          <button type="button" onclick="studioBeardIdx=${i}; renderStudio();"
+            title="${b.name} — ${fmtINR(b.price)}"
+            aria-label="${b.name}"
+            class="p-3.5 rounded-2xl border flex flex-col items-center justify-center gap-1 transition-all ${
+              i === studioBeardIdx ? 'border-gold bg-forest/5 shadow-md scale-[1.03]' : 'border-black/10 hover:border-gold/60 bg-alabaster'
+            }">
+            <span class="text-3xl leading-none" aria-hidden="true">${b.emoji}</span>
+            <span class="text-[10px] font-bold text-forest tabular-nums">${b.name}</span>
+          </button>`
+        ).join('');
+      }
+
+      // Colour buttons (Clean Hair Color Swatch Tiles)
+      document.getElementById('studioColorsGrid').innerHTML = STUDIO_COLORS[studioGender]
+        .map(
+          (c, i) => `
+          <button type="button" onclick="studioColorIdx=${i}; renderStudio();"
+            title="${c.name} — ${fmtINR(c.price)}"
+            aria-label="${c.name}"
+            class="p-3.5 rounded-2xl border flex flex-col items-center justify-center gap-1.5 transition-all ${
+              i === studioColorIdx ? 'border-gold bg-forest/5 shadow-md scale-[1.03]' : 'border-black/10 hover:border-gold/60 bg-alabaster'
+            }">
+            <span class="w-10 h-10 rounded-full border-2 border-white shadow-sm" style="background:${c.hex}"></span>
+            <span class="text-[10px] font-bold text-forest tabular-nums">${fmtINR(c.price)}</span>
+          </button>`
+        )
+        .join('');
+    }
+
+    function lockStudioLook(goBook) {
+      const cut = STUDIO_CUTS[studioGender][studioCutIdx];
+      const beardObj = studioGender === 'Men' ? STUDIO_BEARDS[studioBeardIdx] : null;
+      const col = STUDIO_COLORS[studioGender][studioColorIdx];
+      const person = getActivePerson();
+      const beardText = beardObj ? ` + ${beardObj.name}` : '';
+      person.items.push({
+        id: 'studio-' + Date.now(),
+        type: 'Style Studio Look',
+        name: `${studioGender}: ${cut.name}${beardText} + ${col.name}`,
+        price: cut.price + (beardObj ? beardObj.price : 0) + col.price
+      });
+      renderAllPersonBars();
+      showToast(`Look locked for ${person.name}`);
+      if (goBook) navigateTo('book');
+    }
+
+    // ---------- MENU (Pillar -> Gender -> Sub-Category) ----------
+    const PILLAR_CATS = {
+      'Hair Care': ['Grooming', 'Hair Colours', 'Hair Cuts & Styling', 'Hair Colour & Spa', 'Hair Spa & Oil'],
+      'Spa & Skin': ['D-Tan', 'Facials', 'Clean Ups', 'Hair Spa & Oil', 'Mani & Pedi', 'Threading', 'Facials & D-Tan', 'Waxing & Polishing', 'Bridal & Nails'],
+      'Tattoo & Ink': ['Tattoos', 'Piercing']
+    };
+
+    function setMenuPillar(pillar) {
+      menuPillar = pillar;
+      menuCategory = 'All';
+      const map = {
+        All: 'pillarBtnAll',
+        'Hair Care': 'pillarBtnHairCare',
+        'Spa & Skin': 'pillarBtnSpaSkin',
+        'Tattoo & Ink': 'pillarBtnTattooInk'
+      };
+      Object.entries(map).forEach(([k, id]) => {
+        const el = document.getElementById(id);
+        if (el) el.className = 'px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all ' + (k === pillar ? 'bg-forest text-white' : 'bg-sand text-forest hover:bg-gold/30');
+      });
+      renderMenu();
+    }
+
+    function setMenuGenderFilter(g) {
+      menuGenderFilter = g;
+      menuCategory = 'All';
+      const map = { All: 'genderFilterBtnAll', Men: 'genderFilterBtnMen', Women: 'genderFilterBtnWomen' };
+      Object.entries(map).forEach(([k, id]) => {
+        const el = document.getElementById(id);
+        if (el) el.className = 'px-4 py-1.5 rounded-full text-xs font-bold transition-all ' + (k === g ? 'bg-forest text-white' : 'bg-sand text-forest hover:bg-gold/30');
+      });
+      renderMenu();
+    }
+
+    function openMenuFilter(pillar, gender, cat) {
+      setMenuPillar(pillar);
+      setMenuGenderFilter(gender);
+      menuCategory = cat || 'All';
+      navigateTo('menu');
+      renderMenu();
+    }
+
+    function getMenuRowsForFilter() {
+      const rows = [];
+      const genders = menuGenderFilter === 'All' ? ['Men', 'Women'] : [menuGenderFilter];
+      genders.forEach((g) => {
+        Object.entries(MENU_DATA[g]).forEach(([cat, items]) => {
+          if (menuPillar === 'All' || (PILLAR_CATS[menuPillar] && PILLAR_CATS[menuPillar].includes(cat))) {
+            items.forEach((it) => rows.push({ ...it, cat, gender: g }));
+          }
+        });
+      });
+      return rows;
+    }
+
+    function renderMenu() {
+      const allScopeRows = getMenuRowsForFilter();
+      const cats = ['All', ...new Set(allScopeRows.map((r) => r.cat))];
+      document.getElementById('menuCategoryPills').innerHTML = cats
+        .map(
+          (c) => `
+          <button type="button" onclick="menuCategory='${c}'; renderMenu();"
+            class="px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
+              menuCategory === c ? 'bg-gold text-forestDark' : 'bg-white border border-black/10 text-forest hover:bg-sand'
+            }">
+            ${c}
+          </button>`
+        )
+        .join('');
+
+      const q = (document.getElementById('menuSearchInput')?.value || '').toLowerCase().trim();
+      const rows = allScopeRows.filter((it) => {
+        if (menuCategory !== 'All' && menuCategory !== it.cat) return false;
+        return !q || it.name.toLowerCase().includes(q) || it.cat.toLowerCase().includes(q) || it.gender.toLowerCase().includes(q);
+      });
+
+      const active = getActivePerson();
+      document.getElementById('menuGrid').innerHTML = rows.length
+        ? rows
+            .map((it) => {
+              const added = active.items.some((x) => x.id === it.id);
+              return `
+              <div class="bg-white p-5 rounded-2xl border border-black/5 shadow-sm flex items-center justify-between gap-4">
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-gold">${it.gender} • ${it.cat}</p>
+                  <p class="font-semibold text-sm text-forest mt-0.5">${it.name}</p>
+                  <p class="text-sm font-bold text-espresso mt-1 tabular-nums">${fmtINR(it.price)}</p>
+                </div>
+                <button type="button" onclick="toggleMenuItem('${it.id}', '${it.name.replace(/'/g, '')}', ${it.price})"
+                  class="px-4 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap ${
+                    added ? 'bg-gold text-forestDark' : 'bg-forest text-white hover:bg-gold hover:text-forestDark'
+                  }">
+                  ${added ? 'Added ✓' : '+ Add'}
+                </button>
+              </div>`;
+            })
+            .join('')
+        : `<p class="text-sm text-muted col-span-2 py-8 text-center">No matching services found.</p>`;
+    }
+
+    function toggleMenuItem(id, name, price) {
+      const person = getActivePerson();
+      const idx = person.items.findIndex((x) => x.id === id);
+      if (idx >= 0) {
+        person.items.splice(idx, 1);
+        showToast(`Removed from ${person.name}`);
+      } else {
+        person.items.push({ id, type: 'Service', name, price });
+        showToast(`Added to ${person.name}`);
+      }
+      renderAllPersonBars();
+      renderMenu();
+    }
+
+    // ---------- PACKAGES ----------
+    function setPkgGender(g) {
+      pkgGender = g;
+      document.getElementById('pkgBtnMen').className = 'px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider ' + (g === 'Men' ? 'bg-forest text-white' : 'bg-sand text-forest');
+      document.getElementById('pkgBtnWomen').className = 'px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider ' + (g === 'Women' ? 'bg-forest text-white' : 'bg-sand text-forest');
+      renderPackages();
+    }
+
+    function renderPackages() {
+      const active = getActivePerson();
+      document.getElementById('packagesGrid').innerHTML = COMBOS[pkgGender]
+        .map((c) => {
+          const added = active.items.some((x) => x.id === c.id);
+          return `
+          <div class="bg-white p-6 curve-top-right border border-black/5 shadow-sm flex flex-col justify-between">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold">${pkgGender} • ${c.title}</p>
+              <h3 class="font-serif text-2xl text-forest mt-1.5">${c.desc}</h3>
+            </div>
+            <div class="mt-6 pt-4 border-t border-black/5 flex items-end justify-between">
+              <div>
+                <p class="text-xs line-through text-muted tabular-nums">${fmtINR(c.orig)}</p>
+                <p class="text-2xl font-bold text-forest tabular-nums">${fmtINR(c.price)}</p>
+              </div>
+              <button type="button" onclick="toggleCombo('${c.id}', '${pkgGender} ${c.title}: ${c.desc.replace(/'/g, '')}', ${c.price})"
+                class="px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
+                  added ? 'bg-gold text-forestDark' : 'bg-forest text-white hover:bg-gold hover:text-forestDark'
+                }">
+                ${added ? 'Added ✓' : 'Select'}
+              </button>
+            </div>
+          </div>`;
+        })
+        .join('');
+    }
+
+    function toggleCombo(id, name, price) {
+      const person = getActivePerson();
+      const idx = person.items.findIndex((x) => x.id === id);
+      if (idx >= 0) {
+        person.items.splice(idx, 1);
+        showToast(`Combo removed from ${person.name}`);
+      } else {
+        person.items.push({ id, type: 'Combo Offer', name, price });
+        showToast(`Combo added for ${person.name}`);
+      }
+      renderAllPersonBars();
+      renderPackages();
+    }
+
+    // ---------- BOOKING ----------
+    function renderTimeSlots() {
+      document.getElementById('timeSlotsGrid').innerHTML = TIME_SLOTS.map(
+        (s) => `
+        <button type="button" onclick="selectedSlot='${s}'; renderTimeSlots();"
+          class="py-2 rounded-lg text-[11px] font-bold transition-all ${
+            selectedSlot === s ? 'bg-forest text-white' : 'bg-alabaster text-forest border border-black/10 hover:border-gold'
+          }">
+          ${s}
+        </button>`
+      ).join('');
+    }
+
+    function removePersonItem(personId, idx) {
+      const p = persons.find((x) => x.id === personId);
+      if (p) p.items.splice(idx, 1);
+      renderAllPersonBars();
+      renderBook();
+    }
+
+    function renderBook() {
+      let grand = 0;
+      document.getElementById('bookGuestsContainer').innerHTML = persons
+        .map((p) => {
+          const sub = p.items.reduce((s, it) => s + it.price, 0);
+          grand += sub;
+          return `
+          <div class="bg-white p-6 curve-bottom-left border border-black/5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <p class="font-serif text-2xl text-forest font-semibold">${p.name}</p>
+              <p class="text-sm font-bold text-gold tabular-nums">${fmtINR(sub)}</p>
+            </div>
+            ${
+              p.items.length
+                ? `<ul class="space-y-2">
+                    ${p.items
+                      .map(
+                        (it, idx) => `
+                      <li class="flex items-center justify-between text-xs bg-alabaster px-3 py-2 rounded-lg">
+                        <span><strong class="text-forest">${it.name}</strong> <span class="text-muted">(${it.type})</span></span>
+                        <span class="flex items-center gap-3">
+                          <span class="font-bold tabular-nums">${fmtINR(it.price)}</span>
+                          <button type="button" onclick="removePersonItem(${p.id}, ${idx})" class="text-red-600 font-bold">✕</button>
+                        </span>
+                      </li>`
+                      )
+                      .join('')}
+                   </ul>`
+                : `<p class="text-xs text-muted">No services added yet. <button type="button" onclick="setActivePerson(${p.id}); navigateTo('menu');" class="text-gold font-bold underline">Pick from Menu</button></p>`
+            }
+          </div>`;
+        })
+        .join('');
+      document.getElementById('bookGrandTotal').textContent = fmtINR(grand);
+    }
+
+    function confirmBooking(e) {
+      e.preventDefault();
+      const nonEmpty = persons.filter((p) => p.items.length > 0);
+      if (!nonEmpty.length) {
+        showToast('Please select at least one service or combo.');
+        return;
+      }
+      const date = document.getElementById('bookDate').value;
+      const contactName = document.getElementById('bookContactName').value.trim();
+      const contactPhone = document.getElementById('bookContactPhone').value.trim();
+      const total = nonEmpty.reduce((s, p) => s + p.items.reduce((a, b) => a + b.price, 0), 0);
+      const id = 'ANQ-' + Math.floor(1000 + Math.random() * 9000);
+
+      const newPass = {
+        id,
+        date,
+        slot: selectedSlot,
+        contactName,
+        contactPhone,
+        guests: JSON.parse(JSON.stringify(nonEmpty)),
+        total,
+        status: 'Confirmed'
+      };
+      passes.unshift(newPass);
+      localStorage.setItem('aniq_passes', JSON.stringify(passes));
+      persons = [{ id: 1, name: 'Person 1', items: [] }];
+      activePersonId = 1;
+      renderAllPersonBars();
+      showToast('Digital Pass Generated: ' + id);
+      navigateTo('passes');
+    }
+
+    // ---------- PASSES ----------
+    function loadPasses() {
+      try {
+        passes = JSON.parse(localStorage.getItem('aniq_passes') || '[]');
+      } catch {
+        passes = [];
+      }
+    }
+
+    function cancelPass(id) {
+      const p = passes.find((x) => x.id === id);
+      if (!p) return;
+      p.status = 'Cancelled';
+      localStorage.setItem('aniq_passes', JSON.stringify(passes));
+      renderPasses();
+      updateBadges();
+      showToast('Pass ' + id + ' cancelled');
+    }
+
+    function renderPasses() {
+      const c = document.getElementById('passesContainer');
+      if (!passes.length) {
+        c.innerHTML = `<div class="bg-white p-10 curve-top-right border border-black/5 text-center">
+          <p class="font-serif text-2xl text-forest">No Digital Passes Yet</p>
+          <p class="text-xs text-muted mt-1">Select services or combos and confirm your booking to generate a pass.</p>
+          <button type="button" onclick="navigateTo('studio')" class="mt-5 px-6 py-2.5 rounded-full bg-forest text-white text-xs font-bold uppercase tracking-wider">Start in Style Studio</button>
+        </div>`;
+        return;
+      }
+
+      c.innerHTML = passes
+        .map((p) => {
+          const waText = encodeURIComponent(
+            `Hello Aniq Studio! Booking Pass ${p.id}\nDate: ${p.date} at ${p.slot}\nName: ${p.contactName} (${p.contactPhone})\nTotal (Pay at Salon): ${fmtINR(p.total)}`
+          );
+          return `
+          <div class="bg-white p-6 sm:p-8 curve-top-right border ${p.status === 'Cancelled' ? 'border-red-200 opacity-75' : 'border-gold/30'} shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-black/5">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-widest text-gold">${p.id} • ${p.date} • ${p.slot}</p>
+                <p class="font-serif text-2xl text-forest mt-0.5">${p.contactName} (${p.contactPhone})</p>
+              </div>
+              <span class="px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider ${
+                p.status === 'Cancelled' ? 'bg-red-100 text-red-700' : 'bg-forest text-goldLight'
+              }">${p.status}</span>
+            </div>
+
+            <div class="py-4 space-y-2 text-xs">
+              ${p.guests
+                .map(
+                  (g) => `<div><strong class="text-forest">${g.name}:</strong> ${g.items.map((i) => `${i.name} (${fmtINR(i.price)})`).join(', ')}</div>`
+                )
+                .join('')}
+            </div>
+
+            <div class="pt-4 border-t border-black/5 flex flex-wrap items-center justify-between gap-3">
+              <p class="font-bold text-forest tabular-nums">Total (Pay at Salon Only): ${fmtINR(p.total)}</p>
+              <div class="flex gap-2">
+                <a href="https://wa.me/919966399942?text=${waText}" target="_blank" rel="noopener"
+                  class="px-5 py-2 rounded-full bg-forest text-white text-xs font-bold hover:bg-gold hover:text-forestDark transition-colors">
+                  Send via WhatsApp
+                </a>
+                ${
+                  p.status !== 'Cancelled'
+                    ? `<button type="button" onclick="cancelPass('${p.id}')" class="px-4 py-2 rounded-full border border-red-300 text-red-700 text-xs font-bold hover:bg-red-50 transition-colors">Cancel Pass</button>`
+                    : ''
+                }
+              </div>
+            </div>
+          </div>`;
+        })
+        .join('');
+    }
+
+    // ---------- SCROLL REVEAL OBSERVER ----------
+    function initScrollReveals() {
+      const items = document.querySelectorAll('.reveal-on-scroll');
+      if (!items.length) return;
+      if (!('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+      items.forEach((el) => observer.observe(el));
+    }
+
+    // ---------- INIT ----------
+    window.addEventListener('DOMContentLoaded', () => {
+      loadPasses();
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      document.getElementById('bookDate').value = tomorrow.toISOString().split('T')[0];
+
+      renderAllPersonBars();
+      renderStudio();
+      setMenuPillar('All');
+      setMenuGenderFilter('All');
+      renderPackages();
+      renderTimeSlots();
+      renderBook();
+      renderPasses();
+      updateBadges();
+      initScrollReveals();
+
+      // Subtle scroll-linked scale-down & fade on hero content
+      const heroContent = document.querySelector('#home-overview .relative.z-10');
+      if (heroContent && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(() => {
+            const y = window.scrollY;
+            if (y < 700) {
+              const progress = Math.min(y / 600, 1);
+              heroContent.style.transform = `scale(${1 - progress * 0.06}) translateY(${progress * 24}px)`;
+              heroContent.style.opacity = `${1 - progress * 0.85}`;
+            }
+            ticking = false;
+          });
+        }, { passive: true });
+      }
+    });
+  </script>
+</body>
+</html>
