@@ -1,3 +1,15 @@
+import hairMClassic from '../assets/images/studio/hair-m-classic.webp';
+import hairMFade from '../assets/images/studio/hair-m-fade.webp';
+import hairMPerm from '../assets/images/studio/hair-m-perm.webp';
+import hairMStraight from '../assets/images/studio/hair-m-straight.webp';
+import hairMKeratin from '../assets/images/studio/hair-m-keratin.webp';
+
+import hairWStraight from '../assets/images/studio/hair-w-straight.webp';
+import hairWUcut from '../assets/images/studio/hair-w-ucut.webp';
+import hairWPonytail from '../assets/images/studio/hair-w-ponytail.webp';
+import hairWLayer from '../assets/images/studio/hair-w-layer.webp';
+import hairWStep from '../assets/images/studio/hair-w-step.webp';
+
 export type StudioGender = 'Men' | 'Women';
 
 export interface StudioCutOption {
@@ -6,7 +18,17 @@ export interface StudioCutOption {
   shortName: string;
   price: number;
   durationMin: number;
-  path: string;
+  overlayUrl: string;
+  /** Exact measured vertical position (0..1) of forehead hairline arch inside cropped WebP */
+  hairlineYNorm: number;
+  /** Exact measured horizontal opening width (0..1) between inner side hair walls */
+  openingWNorm: number;
+  /** Exact measured horizontal center (0..1) of inner face opening */
+  openingCxNorm: number;
+  /** Fine calibrated scale multiplier for photorealistic temple/jaw fit */
+  fitScale: number;
+  /** Vertical placement tweak relative to face height */
+  yBias: number;
 }
 
 export interface StudioBeardOption {
@@ -42,7 +64,12 @@ export const STUDIO_CUTS: Record<StudioGender, StudioCutOption[]> = {
       shortName: 'Classic',
       price: 169,
       durationMin: 30,
-      path: 'M55 82 Q100 30 145 82 Q142 62 125 56 Q100 45 75 56 Q58 62 55 82 Z',
+      overlayUrl: hairMClassic,
+      hairlineYNorm: 0.407,
+      openingWNorm: 0.705,
+      openingCxNorm: 0.498,
+      fitScale: 1.04,
+      yBias: 0.04,
     },
     {
       id: 'm-fade',
@@ -50,7 +77,12 @@ export const STUDIO_CUTS: Record<StudioGender, StudioCutOption[]> = {
       shortName: 'Fade',
       price: 169,
       durationMin: 30,
-      path: 'M61 80 Q100 40 139 80 Q132 62 100 57 Q68 62 61 80 Z',
+      overlayUrl: hairMFade,
+      hairlineYNorm: 0.496,
+      openingWNorm: 0.812,
+      openingCxNorm: 0.497,
+      fitScale: 1.08,
+      yBias: 0.03,
     },
     {
       id: 'm-perm',
@@ -58,7 +90,12 @@ export const STUDIO_CUTS: Record<StudioGender, StudioCutOption[]> = {
       shortName: 'Curly Perm',
       price: 3999,
       durationMin: 150,
-      path: 'M52 84 C48 54 70 34 100 34 C130 34 152 54 148 84 Q138 64 120 62 Q100 48 80 62 Q62 64 52 84 Z',
+      overlayUrl: hairMPerm,
+      hairlineYNorm: 0.619,
+      openingWNorm: 0.709,
+      openingCxNorm: 0.498,
+      fitScale: 1.06,
+      yBias: 0.14,
     },
     {
       id: 'm-straight',
@@ -66,7 +103,12 @@ export const STUDIO_CUTS: Record<StudioGender, StudioCutOption[]> = {
       shortName: 'Straight',
       price: 3000,
       durationMin: 120,
-      path: 'M56 80 Q65 42 100 42 Q135 42 144 80 L138 64 Q100 52 62 64 Z',
+      overlayUrl: hairMStraight,
+      hairlineYNorm: 0.312,
+      openingWNorm: 0.673,
+      openingCxNorm: 0.5,
+      fitScale: 1.02,
+      yBias: 0.02,
     },
     {
       id: 'm-keratin',
@@ -74,7 +116,12 @@ export const STUDIO_CUTS: Record<StudioGender, StudioCutOption[]> = {
       shortName: 'Keratin',
       price: 3000,
       durationMin: 120,
-      path: 'M54 82 Q70 38 100 40 Q130 38 146 82 Q130 58 100 56 Q70 58 54 82 Z',
+      overlayUrl: hairMKeratin,
+      hairlineYNorm: 0.309,
+      openingWNorm: 0.669,
+      openingCxNorm: 0.499,
+      fitScale: 1.03,
+      yBias: 0.03,
     },
   ],
   Women: [
@@ -84,7 +131,12 @@ export const STUDIO_CUTS: Record<StudioGender, StudioCutOption[]> = {
       shortName: 'Straight',
       price: 349,
       durationMin: 25,
-      path: 'M46 156 L48 84 Q55 34 100 34 Q145 34 152 84 L154 156 L138 156 L138 92 Q130 62 100 62 Q70 62 62 92 L62 156 Z',
+      overlayUrl: hairWStraight,
+      hairlineYNorm: 0.138,
+      openingWNorm: 0.419,
+      openingCxNorm: 0.499,
+      fitScale: 1.02,
+      yBias: -0.02,
     },
     {
       id: 'w-ucut',
@@ -92,7 +144,12 @@ export const STUDIO_CUTS: Record<StudioGender, StudioCutOption[]> = {
       shortName: 'U Cut',
       price: 399,
       durationMin: 30,
-      path: 'M48 148 Q50 84 52 78 Q60 34 100 34 Q140 34 148 78 Q150 84 152 148 Q138 164 134 146 L134 88 Q128 60 100 60 Q72 60 66 88 L66 146 Q62 164 48 148 Z',
+      overlayUrl: hairWUcut,
+      hairlineYNorm: 0.152,
+      openingWNorm: 0.38,
+      openingCxNorm: 0.515,
+      fitScale: 0.98,
+      yBias: -0.01,
     },
     {
       id: 'w-ponytail',
@@ -100,7 +157,12 @@ export const STUDIO_CUTS: Record<StudioGender, StudioCutOption[]> = {
       shortName: 'Ponytail',
       price: 450,
       durationMin: 30,
-      path: 'M58 84 Q60 36 100 36 Q140 36 142 84 Q128 58 100 58 Q72 58 58 84 Z M142 66 Q168 62 174 102 Q178 130 162 146 Q156 122 152 104 Q148 82 138 78 Z',
+      overlayUrl: hairWPonytail,
+      hairlineYNorm: 0.245,
+      openingWNorm: 0.569,
+      openingCxNorm: 0.43,
+      fitScale: 1.06,
+      yBias: 0.02,
     },
     {
       id: 'w-layer',
@@ -108,7 +170,12 @@ export const STUDIO_CUTS: Record<StudioGender, StudioCutOption[]> = {
       shortName: 'Long Layer',
       price: 649,
       durationMin: 45,
-      path: 'M44 162 Q42 96 52 74 Q64 32 100 32 Q136 32 148 74 Q158 96 156 162 L136 150 L132 90 Q124 62 100 62 Q76 62 68 90 L64 150 Z',
+      overlayUrl: hairWLayer,
+      hairlineYNorm: 0.125,
+      openingWNorm: 0.38,
+      openingCxNorm: 0.492,
+      fitScale: 1.0,
+      yBias: -0.02,
     },
     {
       id: 'w-step',
@@ -116,7 +183,12 @@ export const STUDIO_CUTS: Record<StudioGender, StudioCutOption[]> = {
       shortName: 'Step Cut',
       price: 999,
       durationMin: 55,
-      path: 'M44 152 L48 122 L52 80 Q62 32 100 32 Q138 32 148 80 L152 122 L156 152 L136 142 L132 88 Q124 60 100 60 Q76 60 68 88 L64 142 Z',
+      overlayUrl: hairWStep,
+      hairlineYNorm: 0.158,
+      openingWNorm: 0.388,
+      openingCxNorm: 0.497,
+      fitScale: 1.0,
+      yBias: -0.01,
     },
   ],
 };
@@ -130,15 +202,15 @@ export const STUDIO_BEARDS: StudioBeardOption[] = [
 export const STUDIO_COLORS: Record<StudioGender, StudioColorOption[]> = {
   Men: [
     { id: 'm-nat', name: 'Natural (No Colour)', brand: 'Cut only', price: 0, hex: '#1F1B18', highlight: '#47403B' },
-    { id: 'm-gel', name: 'Natural Black (Gel)', brand: 'Quick Gel', price: 249, hex: '#111111', highlight: '#343638' },
-    { id: 'm-burg', name: 'Streax Burgundy', brand: 'Streax', price: 349, hex: '#5D1F2D', highlight: '#8F3C4F' },
-    { id: 'm-loreal', name: 'L’Oréal Natural Black', brand: 'L’Oréal', price: 549, hex: '#1A1817', highlight: '#49423E' },
+    { id: 'm-gel', name: 'Natural Black (Gel)', brand: 'Quick Gel', price: 249, hex: '#101114', highlight: '#39404A' },
+    { id: 'm-burg', name: 'Streax Burgundy', brand: 'Streax', price: 349, hex: '#6E1E32', highlight: '#B3435E' },
+    { id: 'm-loreal', name: 'L’Oréal Dark Brown', brand: 'L’Oréal', price: 549, hex: '#4B2D1E', highlight: '#8B593E' },
   ],
   Women: [
     { id: 'w-nat', name: 'Natural (No Colour)', brand: 'Cut only', price: 0, hex: '#231D1A', highlight: '#504540' },
-    { id: 'w-glob', name: 'Global Colour (S)', brand: 'L’Oréal', price: 1500, hex: '#4A2C20', highlight: '#7B4E3C' },
-    { id: 'w-fash', name: 'Fashion Global (S)', brand: 'Custom', price: 2999, hex: '#7A3E36', highlight: '#B3665B' },
-    { id: 'w-hi', name: 'Full Highlights (S)', brand: 'Foil Work', price: 3500, hex: '#9A7442', highlight: '#D6AE72' },
+    { id: 'w-glob', name: 'Global Espresso', brand: 'L’Oréal', price: 1500, hex: '#543020', highlight: '#9B6346' },
+    { id: 'w-fash', name: 'Fashion Mahogany', brand: 'Custom', price: 2999, hex: '#7F312F', highlight: '#C9635B' },
+    { id: 'w-hi', name: 'Caramel Highlights', brand: 'Foil Work', price: 3500, hex: '#8F6432', highlight: '#E0B26E' },
   ],
 };
 
@@ -156,3 +228,4 @@ export const BRAND_PARTNERS: { name: string; hoverColor: string }[] = [
   { name: 'Streax', hoverColor: '#2E5E4E' },
   { name: 'Vedic Line', hoverColor: '#5B6B2E' },
 ];
+

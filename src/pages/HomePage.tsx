@@ -122,7 +122,7 @@ const SIGNATURE_SPACES = [
   },
 ];
 
-function TiltDisciplineArch({ space }: { space: (typeof SIGNATURE_SPACES)[number] }) {
+function TiltDisciplineArch({ space, idx }: { space: (typeof SIGNATURE_SPACES)[number]; idx: number }) {
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, active: false });
   const handleMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (!window.matchMedia('(hover: hover)').matches || window.innerWidth < 1024) return;
@@ -132,43 +132,51 @@ function TiltDisciplineArch({ space }: { space: (typeof SIGNATURE_SPACES)[number
     setTilt({ rx: -y * 7, ry: x * 7, active: true });
   };
   return (
-    <Link
-      to={space.to}
-      onMouseMove={handleMove}
-      onMouseLeave={() => setTilt({ rx: 0, ry: 0, active: false })}
-      className="group relative flex w-[74vw] max-w-[270px] shrink-0 snap-center flex-col transition-transform duration-300 ease-out will-change-transform lg:w-auto lg:max-w-none lg:hover:-translate-y-1.5"
-      style={
-        tilt.active
-          ? { transform: `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)` }
-          : undefined
-      }
+    <motion.div
+      initial={{ opacity: 0.01, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={revealViewport}
+      transition={{ duration: 0.42, delay: idx * 0.055, ease: [0.22, 1, 0.36, 1] }}
+      className="min-w-0"
     >
-      <div className="arch-frame relative aspect-[3/3.8] overflow-hidden border border-[#B88B3B]/40 bg-[#181A1A] p-1.5 shadow-[0_24px_52px_-26px_rgba(10,53,48,0.34)] transition-[border-color,box-shadow] duration-300 group-hover:border-[#B88B3B] group-hover:shadow-[0_32px_64px_-24px_rgba(10,53,48,0.46)] lg:aspect-[3/3.95]">
-        <div className="arch-frame relative h-full w-full overflow-hidden ring-1 ring-inset ring-[#DFC07D]/25">
-          <img
-            src={MEDIA[space.imageKey] ?? MEDIA.editorialGrooming}
-            alt={space.title}
-            className={`h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${space.objPos}`}
-          />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#082724]/84 via-[#082724]/16 to-transparent" />
-          <span className="absolute left-3.5 top-4 rounded-full bg-[#0A3530]/80 px-2.5 py-0.5 font-mono text-[10px] text-[#DFC07D] backdrop-blur-sm lg:text-[11px]">
-            {space.num}
-          </span>
-          <div className="absolute inset-x-0 bottom-0 bg-[#0A3530]/76 px-4 py-3.5 text-[#FAF8F4] backdrop-blur-md transition-all duration-300 ease-out lg:translate-y-2 lg:px-5 lg:py-4 lg:group-hover:translate-y-0 lg:group-hover:bg-[#0A3530]/92">
-            <div className="flex items-center justify-between gap-2">
-              <h3 className="font-display text-xl font-medium leading-tight text-white lg:text-2xl">
-                {space.title}
-              </h3>
-              <ArrowRight className="h-4 w-4 shrink-0 text-[#DFC07D] transition-transform duration-200 group-hover:translate-x-1" strokeWidth={1.7} />
+      <Link
+        to={space.to}
+        onMouseMove={handleMove}
+        onMouseLeave={() => setTilt({ rx: 0, ry: 0, active: false })}
+        className="group relative block h-full transition-transform duration-300 ease-out will-change-transform active:scale-[0.98] lg:hover:-translate-y-1.5"
+        style={
+          tilt.active
+            ? { transform: `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)` }
+            : undefined
+        }
+      >
+        <div className="arch-frame relative aspect-[4/4.35] overflow-hidden border border-[#B88B3B]/45 bg-[#181A1A] p-1 shadow-[0_18px_38px_-22px_rgba(10,53,48,0.34)] transition-[border-color,box-shadow] duration-300 group-hover:border-[#B88B3B] group-hover:shadow-[0_32px_64px_-24px_rgba(10,53,48,0.46)] sm:p-1.5 lg:aspect-[3/3.95] lg:shadow-[0_24px_52px_-26px_rgba(10,53,48,0.34)]">
+          <div className="arch-frame relative h-full w-full overflow-hidden ring-1 ring-inset ring-[#DFC07D]/25">
+            <img
+              src={MEDIA[space.imageKey] ?? MEDIA.editorialGrooming}
+              alt={space.title}
+              className={`h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${space.objPos}`}
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#082724]/90 via-[#082724]/18 to-transparent" />
+            <span className="absolute left-2.5 top-3 rounded-full bg-[#0A3530]/82 px-2 py-0.5 font-mono text-[10px] text-[#DFC07D] backdrop-blur-sm sm:left-3.5 sm:top-4 sm:px-2.5 lg:text-[11px]">
+              {space.num}
+            </span>
+            <div className="absolute inset-x-0 bottom-0 bg-[#0A3530]/82 px-2.5 py-2.5 text-[#FAF8F4] backdrop-blur-md transition-all duration-300 ease-out min-[380px]:px-3.5 min-[380px]:py-3 sm:px-4 sm:py-3.5 lg:translate-y-2 lg:bg-[#0A3530]/76 lg:px-5 lg:py-4 lg:group-hover:translate-y-0 lg:group-hover:bg-[#0A3530]/92">
+              <div className="flex items-center justify-between gap-1.5">
+                <h3 className="min-w-0 font-display text-[0.95rem] font-medium leading-tight text-white min-[380px]:text-[1.06rem] sm:text-xl lg:text-2xl">
+                  {space.title}
+                </h3>
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#DFC07D] transition-transform duration-200 group-hover:translate-x-1 sm:h-4 sm:w-4" strokeWidth={1.7} />
+              </div>
+              <p className="mt-0.5 font-mono text-[10px] text-[#DFC07D] sm:text-[11px]">{space.priceHint}</p>
+              <p className="mt-1.5 hidden text-xs leading-relaxed text-[#DCEAE5]/92 sm:block">
+                {space.subtitle}
+              </p>
             </div>
-            <p className="mt-0.5 font-mono text-[11px] text-[#DFC07D]">{space.priceHint}</p>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#DCEAE5]/92">
-              {space.subtitle}
-            </p>
           </div>
         </div>
-      </div>
-    </Link>
+      </Link>
+    </motion.div>
   );
 }
 
@@ -280,10 +288,10 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 3. FOUR SIGNATURE DISCIPLINES — Swipe Carousel on Mobile, 3D Glass-Tilt Arch Row on Desktop */}
-      <section className="bg-[#FAF8F4] py-12 lg:py-24">
+      {/* 3. FOUR SIGNATURE DISCIPLINES — Editorial Asymmetric Bento Deck on Mobile, 4-Up 3D-Tilt Brass Arches on Desktop */}
+      <section className="bg-[#FAF8F4] py-10 sm:py-12 lg:py-24">
         <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
-          <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end lg:mb-12">
+          <div className="mb-5 flex flex-col justify-between gap-2 sm:mb-7 sm:flex-row sm:items-end lg:mb-12">
             <div>
               <p className="text-xs font-medium text-[#825E1E] lg:text-sm">Four signature disciplines</p>
               <h2 className="mt-1 font-display text-[1.75rem] font-medium leading-[1.12] text-[#151F1D] sm:text-4xl lg:text-[3.1rem]">
@@ -292,29 +300,98 @@ export function HomePage() {
             </div>
             <Link
               to="/services"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0F4C45] hover:text-[#825E1E] lg:text-sm"
+              className="inline-flex w-fit items-center gap-1.5 text-xs font-medium text-[#0F4C45] hover:text-[#825E1E] lg:text-sm"
             >
               Explore full menu <ArrowRight className="h-3.5 w-3.5 lg:h-4 lg:w-4" strokeWidth={1.6} />
             </Link>
           </div>
 
-          {/* Mobile quick-jump pill bar */}
-          <div className="no-scrollbar mb-4 flex gap-2 overflow-x-auto lg:hidden">
-            {SIGNATURE_SPACES.map((s) => (
-              <Link
-                key={s.id}
-                to={s.to}
-                className="shrink-0 rounded-full border border-[#B88B3B]/35 bg-white px-3.5 py-1.5 text-xs font-medium text-[#0F4C45]"
-              >
-                {s.num} · {s.title}
-              </Link>
-            ))}
+          {/* Mobile & Tablet (< lg): Distinct Asymmetric Bento (2 portrait feature cards on top + 2 sleek horizontal ticket rows below) */}
+          <div className="space-y-2.5 lg:hidden">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+              {SIGNATURE_SPACES.slice(0, 2).map((space, idx) => (
+                <motion.div
+                  key={space.id}
+                  initial={{ opacity: 0.01, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={revealViewport}
+                  transition={{ duration: 0.4, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                  className="min-w-0"
+                >
+                  <Link
+                    to={space.to}
+                    className="group relative block aspect-[4/4.6] overflow-hidden rounded-[22px] border border-[#151F1D]/10 bg-[#0A3530] shadow-[0_18px_36px_-22px_rgba(8,39,36,0.42)] active:scale-[0.98] sm:aspect-[4/4.2] sm:rounded-[26px]"
+                  >
+                    <img
+                      src={MEDIA[space.imageKey]}
+                      alt={space.title}
+                      className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${space.objPos}`}
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#082724]/92 via-[#082724]/20 to-transparent" />
+                    <span className="absolute left-2.5 top-2.5 rounded-full bg-[#FAF8F4]/90 px-2 py-0.5 font-mono text-[10px] font-medium text-[#0A3530]">
+                      {space.num}
+                    </span>
+                    <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4">
+                      <div className="flex items-center justify-between gap-1">
+                        <h3 className="font-display text-[1.08rem] font-medium leading-tight text-white sm:text-xl">
+                          {space.title}
+                        </h3>
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#DFC07D] text-[#181A1A] sm:h-7 sm:w-7">
+                          <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" strokeWidth={2} />
+                        </span>
+                      </div>
+                      <p className="mt-0.5 font-mono text-[10px] text-[#DFC07D] sm:text-[11px]">{space.priceHint}</p>
+                    </div>
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
+
+            <div className="space-y-2.5 sm:grid sm:grid-cols-2 sm:gap-4 sm:space-y-0">
+              {SIGNATURE_SPACES.slice(2, 4).map((space, idx) => (
+                <motion.div
+                  key={space.id}
+                  initial={{ opacity: 0.01, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={revealViewport}
+                  transition={{ duration: 0.4, delay: 0.1 + idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                  className="min-w-0"
+                >
+                  <Link
+                    to={space.to}
+                    className="group relative flex h-[108px] items-end justify-between overflow-hidden rounded-[22px] border border-[#151F1D]/10 bg-[#0A3530] p-4 shadow-[0_18px_36px_-22px_rgba(8,39,36,0.42)] active:scale-[0.985] sm:h-[124px] sm:rounded-[26px] sm:p-5"
+                  >
+                    <img
+                      src={MEDIA[space.imageKey]}
+                      alt={space.title}
+                      className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div
+                      className="pointer-events-none absolute inset-0"
+                      style={{
+                        background:
+                          'linear-gradient(90deg, rgba(8,39,36,0.86) 0%, rgba(10,53,48,0.48) 58%, rgba(8,39,36,0.22) 100%)',
+                      }}
+                    />
+                    <span className="absolute left-3 top-3 rounded-full bg-[#FAF8F4]/90 px-2 py-0.5 font-mono text-[10px] font-medium text-[#0A3530]">
+                      {space.num}
+                    </span>
+                    <h3 className="relative z-10 font-display text-[1.35rem] font-medium leading-tight text-white sm:text-2xl">
+                      {space.title}
+                    </h3>
+                    <span className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#DFC07D] text-[#181A1A] transition-transform duration-200 group-hover:translate-x-0.5 sm:h-9 sm:w-9">
+                      <ArrowRight className="h-4 w-4" strokeWidth={2} />
+                    </span>
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
           </div>
 
-          {/* Snap-scroll peeking carousel on mobile, all 4 visible simultaneously on desktop */}
-          <div className="no-scrollbar -mx-3.5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-3.5 pb-3 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0">
-            {SIGNATURE_SPACES.map((space) => (
-              <TiltDisciplineArch key={space.id} space={space} />
+          {/* Desktop (lg+): 4-Up Brass Mirror-Arch Row with 3D Cursor Tilt */}
+          <div className="hidden lg:grid lg:grid-cols-4 lg:gap-6">
+            {SIGNATURE_SPACES.map((space, idx) => (
+              <TiltDisciplineArch key={space.id} space={space} idx={idx} />
             ))}
           </div>
         </div>

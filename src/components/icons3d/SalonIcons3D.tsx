@@ -5,13 +5,21 @@ interface TiltIconProps {
   children: React.ReactNode;
   className?: string;
   size?: number;
+  animate?: boolean;
+  delaySeconds?: number;
 }
 
 /**
  * Lightweight hardware-accelerated 3D tilt wrapper for bespoke metallic salon icons.
  * Uses only transform: perspective/rotateX/rotateY (60fps, zero WebGL overhead).
  */
-function MetallicTiltFrame({ children, className, size = 56 }: TiltIconProps) {
+function MetallicTiltFrame({
+  children,
+  className,
+  size = 56,
+  animate = false,
+  delaySeconds = 0,
+}: TiltIconProps) {
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -24,13 +32,19 @@ function MetallicTiltFrame({ children, className, size = 56 }: TiltIconProps) {
   return (
     <div
       className={cn(
-        'relative inline-flex items-center justify-center rounded-2xl transition-transform duration-200 ease-out will-change-transform',
+        'relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-2xl transition-transform duration-200 ease-out will-change-transform',
+        animate && 'icon3d-float icon3d-sheen',
+        size <= 36 && 'rounded-xl',
         className
       )}
       style={{
         width: size,
         height: size,
-        transform: `perspective(600px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+        animationDelay: animate ? `${delaySeconds}s` : undefined,
+        transform:
+          tilt.rx !== 0 || tilt.ry !== 0
+            ? `perspective(600px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`
+            : undefined,
         boxShadow: '0 14px 26px -14px rgba(10, 53, 48, 0.36), inset 0 1px 0 rgba(245, 224, 168, 0.55)',
       }}
       onMouseMove={handleMove}
@@ -65,10 +79,22 @@ function BrassDefs({ id }: { id: string }) {
   );
 }
 
-export function Scissors3DIcon({ size = 56, className }: { size?: number; className?: string }) {
+export function Scissors3DIcon({
+  size = 56,
+  className,
+  animate = false,
+  delaySeconds = 0,
+}: {
+  size?: number;
+  className?: string;
+  animate?: boolean;
+  delaySeconds?: number;
+}) {
   return (
     <MetallicTiltFrame
       size={size}
+      animate={animate}
+      delaySeconds={delaySeconds}
       className={cn('bg-gradient-to-br from-[#145850] to-[#082B27] border border-[#DFC07D]/30', className)}
     >
       <svg viewBox="0 0 64 64" className="w-[72%] h-[72%]" aria-hidden="true">
@@ -89,10 +115,22 @@ export function Scissors3DIcon({ size = 56, className }: { size?: number; classN
   );
 }
 
-export function ArchLotus3DIcon({ size = 56, className }: { size?: number; className?: string }) {
+export function ArchLotus3DIcon({
+  size = 56,
+  className,
+  animate = false,
+  delaySeconds = 0,
+}: {
+  size?: number;
+  className?: string;
+  animate?: boolean;
+  delaySeconds?: number;
+}) {
   return (
     <MetallicTiltFrame
       size={size}
+      animate={animate}
+      delaySeconds={delaySeconds}
       className={cn('bg-gradient-to-br from-[#165A51] to-[#0A312D] border border-[#DFC07D]/30', className)}
     >
       <svg viewBox="0 0 64 64" className="w-[72%] h-[72%]" aria-hidden="true">
@@ -112,10 +150,22 @@ export function ArchLotus3DIcon({ size = 56, className }: { size?: number; class
   );
 }
 
-export function SpaDrop3DIcon({ size = 56, className }: { size?: number; className?: string }) {
+export function SpaDrop3DIcon({
+  size = 56,
+  className,
+  animate = false,
+  delaySeconds = 0,
+}: {
+  size?: number;
+  className?: string;
+  animate?: boolean;
+  delaySeconds?: number;
+}) {
   return (
     <MetallicTiltFrame
       size={size}
+      animate={animate}
+      delaySeconds={delaySeconds}
       className={cn('bg-gradient-to-br from-[#165A51] to-[#0A312D] border border-[#DFC07D]/30', className)}
     >
       <svg viewBox="0 0 64 64" className="w-[72%] h-[72%]" aria-hidden="true">
@@ -133,10 +183,22 @@ export function SpaDrop3DIcon({ size = 56, className }: { size?: number; classNa
   );
 }
 
-export function TattooPen3DIcon({ size = 56, className }: { size?: number; className?: string }) {
+export function TattooPen3DIcon({
+  size = 56,
+  className,
+  animate = false,
+  delaySeconds = 0,
+}: {
+  size?: number;
+  className?: string;
+  animate?: boolean;
+  delaySeconds?: number;
+}) {
   return (
     <MetallicTiltFrame
       size={size}
+      animate={animate}
+      delaySeconds={delaySeconds}
       className={cn('bg-gradient-to-br from-[#292C2C] to-[#111313] border border-[#DFC07D]/35', className)}
     >
       <svg viewBox="0 0 64 64" className="w-[72%] h-[72%]" aria-hidden="true">
@@ -154,10 +216,22 @@ export function TattooPen3DIcon({ size = 56, className }: { size?: number; class
   );
 }
 
-export function CrownPass3DIcon({ size = 56, className }: { size?: number; className?: string }) {
+export function CrownPass3DIcon({
+  size = 56,
+  className,
+  animate = false,
+  delaySeconds = 0,
+}: {
+  size?: number;
+  className?: string;
+  animate?: boolean;
+  delaySeconds?: number;
+}) {
   return (
     <MetallicTiltFrame
       size={size}
+      animate={animate}
+      delaySeconds={delaySeconds}
       className={cn('bg-gradient-to-br from-[#165A51] to-[#082B27] border border-[#DFC07D]/35', className)}
     >
       <svg viewBox="0 0 64 64" className="w-[72%] h-[72%]" aria-hidden="true">

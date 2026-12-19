@@ -9,18 +9,18 @@ export function Footer() {
   return (
     <footer className="bg-[#181A1A] text-[#FAF8F4]">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <div className="grid gap-12 lg:grid-cols-12">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-12 lg:gap-12">
           {/* Brand Column */}
-          <div className="lg:col-span-4">
+          <div className="col-span-2 lg:col-span-4">
             <img
               src={LOGOS.fullLight}
               alt="ANIQ Unisex Salon & Tattoos"
-              className="h-24 w-auto object-contain"
+              className="h-20 w-auto object-contain lg:h-24"
             />
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-[#CFCBC3]">
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#CFCBC3] lg:mt-5">
               Look good, feel perfect. Hair craft, private women’s parlour, spa recovery, and sterile custom tattoos across three Telangana branches.
             </p>
-            <div className="mt-6 flex items-center gap-3">
+            <div className="mt-5 flex items-center gap-3 lg:mt-6">
               <a
                 href={activeBranch.instagram}
                 target="_blank"
@@ -33,10 +33,10 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Explore */}
-          <div className="lg:col-span-2">
+          {/* Explore — Left half on mobile */}
+          <div className="min-w-0 lg:col-span-2">
             <h3 className="font-sans text-sm font-medium text-[#DFC07D]">Explore</h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#CFCBC3]">
+            <ul className="mt-3.5 space-y-2.5 text-sm text-[#CFCBC3] lg:mt-4">
               <li><Link to="/studio" className="transition-colors hover:text-white">Style Studio</Link></li>
               <li><Link to="/services" className="transition-colors hover:text-white">Services &amp; Menu</Link></li>
               <li><Link to="/packages" className="transition-colors hover:text-white">Combos &amp; Passes</Link></li>
@@ -45,17 +45,17 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Branches */}
-          <div className="lg:col-span-3">
+          {/* Branches — Right half beside Explore on mobile */}
+          <div className="min-w-0 lg:col-span-3">
             <h3 className="font-sans text-sm font-medium text-[#DFC07D]">Branches</h3>
-            <ul className="mt-4 space-y-3 text-sm text-[#CFCBC3]">
+            <ul className="mt-3.5 space-y-3 text-sm text-[#CFCBC3] lg:mt-4">
               {branches.map((b) => (
                 <li key={b.id}>
                   <button
                     type="button"
                     onClick={() => setActiveBranchId(b.id)}
                     className={`text-left transition-colors hover:text-white ${
-                      b.id === activeBranch.id ? 'text-white font-medium' : ''
+                      b.id === activeBranch.id ? 'font-medium text-white' : ''
                     }`}
                   >
                     {b.name} {b.id === activeBranch.id ? '· Active' : ''}
@@ -66,8 +66,8 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Active Branch Contact */}
-          <div className="lg:col-span-3">
+          {/* Active Branch Contact — Full width below on mobile, 4th col on desktop */}
+          <div className="col-span-2 lg:col-span-3">
             <h3 className="font-sans text-sm font-medium text-[#DFC07D]">
               Visit {activeBranch.name}
             </h3>

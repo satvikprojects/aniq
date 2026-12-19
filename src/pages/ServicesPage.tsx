@@ -1,11 +1,35 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ArrowRight, Check, Plus, Search, X } from 'lucide-react';
+import {
+  ArrowRight,
+  Check,
+  Crown,
+  Droplets,
+  Feather,
+  Hand,
+  Palette,
+  PenTool,
+  Plus,
+  Scissors,
+  Search,
+  Sparkles,
+  Sun,
+  Tag,
+  Users,
+  X,
+} from 'lucide-react';
 import { SERVICES } from '../data/catalog';
-import { filterCatalogHierarchy, getServiceGender } from '../controllers/catalogController';
+import { filterCatalogHierarchy, getServiceGender, getServicePillar } from '../controllers/catalogController';
 import { useSalon } from '../store/SalonContext';
 import { ActivePersonBar } from '../components/layout/ActivePersonBar';
+import {
+  ArchLotus3DIcon,
+  CrownPass3DIcon,
+  Scissors3DIcon,
+  SpaDrop3DIcon,
+  TattooPen3DIcon,
+} from '../components/icons3d/SalonIcons3D';
 import { formatINR } from '../lib/utils';
 import type { GenderScope, ServicePillar } from '../types/models';
 
@@ -16,11 +40,68 @@ const PILLAR_TABS: { id: 'all' | ServicePillar; label: string }[] = [
   { id: 'tattoo', label: 'Tattoo & piercing' },
 ];
 
+function renderPillarIcon(id: 'all' | ServicePillar, size: number, animate = false, delaySeconds = 0) {
+  switch (id) {
+    case 'hair':
+      return <Scissors3DIcon size={size} animate={animate} delaySeconds={delaySeconds} />;
+    case 'spa':
+      return <SpaDrop3DIcon size={size} animate={animate} delaySeconds={delaySeconds} />;
+    case 'tattoo':
+      return <TattooPen3DIcon size={size} animate={animate} delaySeconds={delaySeconds} />;
+    default:
+      return <ArchLotus3DIcon size={size} animate={animate} delaySeconds={delaySeconds} />;
+  }
+}
+
 const GENDER_TABS: { id: GenderScope; label: string }[] = [
   { id: 'all', label: 'Both / All' },
   { id: 'men', label: 'Men' },
   { id: 'women', label: 'Women' },
 ];
+
+function renderGenderGlyph(id: GenderScope) {
+  if (id === 'men') {
+    return (
+      <svg viewBox="0 0 18 18" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <circle cx="7.5" cy="10.5" r="4.5" />
+        <path d="M11 7 L15 3 M11.5 3 H15 V6.5" />
+      </svg>
+    );
+  }
+  if (id === 'women') {
+    return (
+      <svg viewBox="0 0 18 18" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <circle cx="9" cy="6.5" r="4.5" />
+        <path d="M9 11 V16 M6.5 13.7 H11.5" />
+      </svg>
+    );
+  }
+  return <Users className="h-3.5 w-3.5 shrink-0" strokeWidth={1.7} aria-hidden="true" />;
+}
+
+function renderCategoryIcon(cat: string) {
+  const k = cat.toLowerCase();
+  if (k === 'all') return <Sparkles className="h-3.5 w-3.5 shrink-0" strokeWidth={1.7} aria-hidden="true" />;
+  if (/cut|hair|trim|beard|shave|straight|keratin|perm/.test(k))
+    return <Scissors className="h-3.5 w-3.5 shrink-0" strokeWidth={1.7} aria-hidden="true" />;
+  if (/colou?r|highlight|tint|henna|mehndi/.test(k))
+    return <Palette className="h-3.5 w-3.5 shrink-0" strokeWidth={1.7} aria-hidden="true" />;
+  if (/facial|glow|cleanup|clean up|bleach|skin/.test(k))
+    return <Sparkles className="h-3.5 w-3.5 shrink-0" strokeWidth={1.7} aria-hidden="true" />;
+  if (/de-?tan|detan|tan/.test(k))
+    return <Sun className="h-3.5 w-3.5 shrink-0" strokeWidth={1.7} aria-hidden="true" />;
+  if (/spa|massage|oil|therapy|wash|steam/.test(k))
+    return <Droplets className="h-3.5 w-3.5 shrink-0" strokeWidth={1.7} aria-hidden="true" />;
+  if (/wax|thread|brow/.test(k))
+    return <Feather className="h-3.5 w-3.5 shrink-0" strokeWidth={1.7} aria-hidden="true" />;
+  if (/mani|pedi|nail/.test(k))
+    return <Hand className="h-3.5 w-3.5 shrink-0" strokeWidth={1.7} aria-hidden="true" />;
+  if (/tattoo|pierc|ink/.test(k))
+    return <PenTool className="h-3.5 w-3.5 shrink-0" strokeWidth={1.7} aria-hidden="true" />;
+  if (/bridal|groom|makeup|saree/.test(k))
+    return <Crown className="h-3.5 w-3.5 shrink-0" strokeWidth={1.7} aria-hidden="true" />;
+  return <Tag className="h-3.5 w-3.5 shrink-0" strokeWidth={1.7} aria-hidden="true" />;
+}
 
 export function ServicesPage() {
   const [params, setParams] = useSearchParams();
@@ -126,17 +207,18 @@ export function ServicesPage() {
                     setUseCase(null);
                     syncUrl(t.id, gender, null);
                   }}
-                  className={`relative shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors lg:px-4 lg:py-2 lg:text-sm ${
+                  className={`relative inline-flex shrink-0 items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-medium transition-colors lg:gap-2 lg:px-3.5 lg:py-2 lg:text-sm ${
                     active ? 'text-white' : 'bg-[#F2EFE9] text-[#485451] hover:text-[#151F1D]'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="menu-pillar-pill"
-                      className="absolute inset-0 rounded-lg bg-[#0F4C45]"
+                      className="absolute inset-0 rounded-xl bg-[#0F4C45]"
                       transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                     />
                   )}
+                  <span className="relative">{renderPillarIcon(t.id, 24)}</span>
                   <span className="relative">{t.label}</span>
                 </button>
               );
@@ -157,12 +239,15 @@ export function ServicesPage() {
                     setCategory('all');
                     syncUrl(pillar, g.id, useCase);
                   }}
-                  className={`rounded-lg px-4 py-1.5 text-xs font-medium transition-colors ${
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors ${
                     active
                       ? 'border border-[#B88B3B]/60 bg-[#DCEAE5] text-[#0F4C45]'
                       : 'border border-[#151F1D]/10 bg-[#FAF8F4] text-[#485451] hover:border-[#B88B3B]/40'
                   }`}
                 >
+                  <span className={active ? 'text-[#0F4C45]' : 'text-[#825E1E]'}>
+                    {renderGenderGlyph(g.id)}
+                  </span>
                   {g.label}
                 </button>
               );
@@ -191,12 +276,15 @@ export function ServicesPage() {
                   key={c}
                   type="button"
                   onClick={() => setCategory(c)}
-                  className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                     active
                       ? 'bg-[#DFC07D] text-[#181A1A]'
                       : 'border border-[#151F1D]/10 bg-white text-[#485451] hover:bg-[#F2EFE9]'
                   }`}
                 >
+                  <span className={active ? 'text-[#181A1A]' : 'text-[#825E1E]'}>
+                    {renderCategoryIcon(c)}
+                  </span>
                   {c === 'all' ? 'All categories' : c}
                 </button>
               );
@@ -237,6 +325,8 @@ export function ServicesPage() {
             {filtered.map((service) => {
               const added = activePerson.items.some((i) => i.refId === service.id);
               const gLabel = getServiceGender(service);
+              const sPillar = getServicePillar(service);
+              const isBridal = /bridal|groom|pre-wedding/i.test(`${service.category} ${service.name}`);
               return (
                 <article
                   key={service.id}
@@ -244,23 +334,33 @@ export function ServicesPage() {
                     added ? 'border-[#0F4C45] ring-1 ring-[#0F4C45]/15' : 'border-[#151F1D]/8'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2 text-[11px]">
-                    <span className="font-medium text-[#825E1E]">
-                      {gLabel === 'unisex' ? 'Unisex' : gLabel === 'men' ? 'Men' : 'Women'} · {service.category}
-                    </span>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex min-w-0 items-center gap-3">
+                      {isBridal ? (
+                        <CrownPass3DIcon size={36} />
+                      ) : (
+                        renderPillarIcon(sPillar, 36)
+                      )}
+                      <div className="min-w-0">
+                        <span className="block truncate text-[11px] font-medium text-[#825E1E]">
+                          {gLabel === 'unisex' ? 'Unisex' : gLabel === 'men' ? 'Men' : 'Women'} · {service.category}
+                        </span>
+                        <h2 className="mt-0.5 font-display text-lg font-medium leading-snug text-[#151F1D] sm:text-xl">
+                          {service.name}
+                        </h2>
+                      </div>
+                    </div>
                     {service.brand ? (
-                      <span className="rounded bg-[#F2EFE9] px-2 py-0.5 text-[#485451]">
+                      <span className="shrink-0 rounded bg-[#F2EFE9] px-2 py-0.5 text-[10px] text-[#485451]">
                         {service.brand}
                       </span>
                     ) : (
-                      <span className="font-mono text-[#66706D] tabular-nums">{service.durationMin}m</span>
+                      <span className="shrink-0 font-mono text-[11px] text-[#66706D] tabular-nums">
+                        {service.durationMin}m
+                      </span>
                     )}
                   </div>
-
-                  <h2 className="mt-2.5 font-display text-xl font-medium leading-snug text-[#151F1D]">
-                    {service.name}
-                  </h2>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#485451]">
+                  <p className="mt-2.5 text-xs leading-relaxed text-[#485451]">
                     {service.description}
                   </p>
                   {service.priceNote && (

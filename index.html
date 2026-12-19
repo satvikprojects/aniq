@@ -22,6 +22,17 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <script>
+      try {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        if (!sessionStorage.getItem('aniq_intro_seen_v1')) {
+          if (location.pathname !== '/' || location.search || location.hash) {
+            history.replaceState(null, '', '/');
+          }
+          window.scrollTo(0, 0);
+        }
+      } catch (e) {}
+    </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
